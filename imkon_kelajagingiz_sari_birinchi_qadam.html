@@ -1,0 +1,3586 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="IMKON — Kelajagingiz sari birinchi qadam. Interactive Career Discovery & Employment Platform." />
+  <meta name="theme-color" content="#10231E" />
+  <title>IMKON — Kelajagingiz sari birinchi qadam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+  <style>
+    html {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #F7F8F5;
+      color: #10231E;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F7F8F5] text-[#10231E] antialiased selection:bg-[#059669] selection:text-white">
+  <div id="root"></div>
+  <script>
+
+
+// ============================================================================
+// EMBEDDED ZERO-DEPENDENCY REACT + REACT-DOM RUNTIME FALLBACK
+// Guarantees 100% instant rendering even offline or behind CDN blocks!
+// ============================================================================
+(function initReactFallback() {
+  if (typeof window.React !== 'undefined' && typeof window.ReactDOM !== 'undefined') {
+    return;
+  }
+
+  var states = [];
+  var stateCursor = 0;
+  var effects = [];
+  var effectCursor = 0;
+  var memos = [];
+  var memoCursor = 0;
+  var rootContainer = null;
+  var rootVNode = null;
+  var isRendering = false;
+  var pendingRender = false;
+
+  function scheduleRender() {
+    if (isRendering) {
+      pendingRender = true;
+      return;
+    }
+    renderRoot();
+  }
+
+  var SVG_TAGS = {
+    svg: 1, path: 1, circle: 1, rect: 1, line: 1, polyline: 1,
+    polygon: 1, g: 1, defs: 1, linearGradient: 1, radialGradient: 1, stop: 1, text: 1
+  };
+
+  function flattenChildren(arr, out) {
+    for (var i = 0; i < arr.length; i++) {
+      var c = arr[i];
+      if (Array.isArray(c)) {
+        flattenChildren(c, out);
+      } else if (c !== null && c !== undefined && c !== false && c !== true) {
+        out.push(c);
+      }
+    }
+  }
+
+  function createElement(type, props) {
+    var rawChildren = [];
+    for (var i = 2; i < arguments.length; i++) {
+      rawChildren.push(arguments[i]);
+    }
+    var children = [];
+    flattenChildren(rawChildren, children);
+    var finalProps = Object.assign({}, props || {});
+    if (children.length === 1) {
+      finalProps.children = children[0];
+    } else if (children.length > 1) {
+      finalProps.children = children;
+    }
+    return { type: type, props: finalProps, children: children };
+  }
+
+  var Fragment = Symbol('Fragment');
+
+  function useState(initialValue) {
+    var idx = stateCursor++;
+    if (states.length <= idx) {
+      states[idx] = typeof initialValue === 'function' ? initialValue() : initialValue;
+    }
+    var setState = function(nextValue) {
+      var prev = states[idx];
+      var resolved = typeof nextValue === 'function' ? nextValue(prev) : nextValue;
+      if (resolved !== prev) {
+        states[idx] = resolved;
+        scheduleRender();
+      }
+    };
+    return [states[idx], setState];
+  }
+
+  function useEffect(cb, deps) {
+    var idx = effectCursor++;
+    var prev = effects[idx];
+    var changed = true;
+    if (prev && deps && prev.deps) {
+      changed = deps.length !== prev.deps.length || deps.some(function(d, i) { return d !== prev.deps[i]; });
+    }
+    if (changed) {
+      effects[idx] = { cb: cb, deps: deps, cleanup: prev ? prev.cleanup : null, run: true };
+    }
+  }
+
+  function useMemo(cb, deps) {
+    var idx = memoCursor++;
+    var prev = memos[idx];
+    var changed = true;
+    if (prev && deps && prev.deps) {
+      changed = deps.length !== prev.deps.length || deps.some(function(d, i) { return d !== prev.deps[i]; });
+    }
+    if (changed) {
+      var val = cb();
+      memos[idx] = { val: val, deps: deps };
+      return val;
+    }
+    return prev.val;
+  }
+
+  function toArray(children) {
+    if (children === null || children === undefined || children === false || children === true) return [];
+    return Array.isArray(children) ? children : [children];
+  }
+
+  function buildDom(vnode, isSvg) {
+    if (vnode === null || vnode === undefined || vnode === false || vnode === true) {
+      return document.createTextNode('');
+    }
+    if (typeof vnode === 'string' || typeof vnode === 'number') {
+      return document.createTextNode(String(vnode));
+    }
+    if (Array.isArray(vnode)) {
+      var frag = document.createDocumentFragment();
+      vnode.forEach(function(child) {
+        frag.appendChild(buildDom(child, isSvg));
+      });
+      return frag;
+    }
+    if (vnode.type === Fragment) {
+      var f = document.createDocumentFragment();
+      (vnode.children || []).forEach(function(child) {
+        f.appendChild(buildDom(child, isSvg));
+      });
+      return f;
+    }
+    if (typeof vnode.type === 'function') {
+      var rendered = vnode.type(vnode.props || {});
+      return buildDom(rendered, isSvg);
+    }
+
+    var tag = String(vnode.type);
+    var nowSvg = isSvg || Boolean(SVG_TAGS[tag]);
+    var el = nowSvg
+      ? document.createElementNS('http://www.w3.org/2000/svg', tag)
+      : document.createElement(tag);
+
+    var props = vnode.props || {};
+    Object.keys(props).forEach(function(k) {
+      if (k === 'children' || k === 'key' || k === 'ref') return;
+      var val = props[k];
+      if (val === undefined || val === null || val === false) return;
+
+      if (k === 'className') {
+        if (nowSvg) el.setAttribute('class', val);
+        else el.className = val;
+      } else if (k === 'style' && typeof val === 'object') {
+        Object.assign(el.style, val);
+      } else if (k === 'htmlFor') {
+        el.setAttribute('for', val);
+      } else if (k === 'tabIndex') {
+        el.tabIndex = val;
+      } else if (k === 'checked') {
+        el.checked = Boolean(val);
+      } else if (k === 'disabled') {
+        el.disabled = Boolean(val);
+      } else if (k === 'value' && (tag === 'input' || tag === 'textarea' || tag === 'select')) {
+        el.value = String(val);
+      } else if (k.startsWith('on') && typeof val === 'function') {
+        var evt = k.slice(2).toLowerCase();
+        if (evt === 'change' && (tag === 'input' || tag === 'textarea')) {
+          el.addEventListener('input', val);
+          el.addEventListener('change', val);
+        } else {
+          el.addEventListener(evt, val);
+        }
+      } else if (nowSvg) {
+        var attrName = k
+          .replace(/strokeWidth/g, 'stroke-width')
+          .replace(/strokeLinecap/g, 'stroke-linecap')
+          .replace(/strokeLinejoin/g, 'stroke-linejoin')
+          .replace(/strokeDasharray/g, 'stroke-dasharray')
+          .replace(/fillOpacity/g, 'fill-opacity');
+        el.setAttribute(attrName, String(val));
+      } else {
+        el.setAttribute(k, String(val));
+      }
+    });
+
+    (vnode.children || []).forEach(function(child) {
+      el.appendChild(buildDom(child, nowSvg));
+    });
+
+    // If <select>, ensure its value is set after <option> children are appended
+    if (tag === 'select' && props.value !== undefined) {
+      el.value = String(props.value);
+    }
+
+    return el;
+  }
+
+  function renderRoot() {
+    if (!rootContainer || !rootVNode) return;
+    isRendering = true;
+    stateCursor = 0;
+    effectCursor = 0;
+    memoCursor = 0;
+
+    // Preserve active input focus and cursor selection across re-renders
+    var active = document.activeElement;
+    var activeTag = active ? active.tagName : null;
+    var activePlaceholder = active ? active.getAttribute('placeholder') : null;
+    var activeType = active ? active.getAttribute('type') : null;
+    var selStart = active && typeof active.selectionStart === 'number' ? active.selectionStart : null;
+    var selEnd = active && typeof active.selectionEnd === 'number' ? active.selectionEnd : null;
+    var scrollY = window.scrollY;
+
+    var dom = buildDom(rootVNode, false);
+    rootContainer.innerHTML = '';
+    rootContainer.appendChild(dom);
+
+    window.scrollTo(0, scrollY);
+
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') {
+      var selector = activeTag.toLowerCase();
+      if (activePlaceholder) {
+        selector += '[placeholder="' + activePlaceholder.replace(/"/g, '\\"') + '"]';
+      } else if (activeType) {
+        selector += '[type="' + activeType + '"]';
+      }
+      var match = rootContainer.querySelector(selector);
+      if (match) {
+        match.focus();
+        try {
+          if (selStart !== null && selEnd !== null) {
+            match.setSelectionRange(selStart, selEnd);
+          }
+        } catch (e) {}
+      }
+    }
+
+    isRendering = false;
+
+    for (var i = 0; i < effects.length; i++) {
+      var eff = effects[i];
+      if (eff && eff.run) {
+        eff.run = false;
+        if (typeof eff.cleanup === 'function') {
+          try { eff.cleanup(); } catch (e) {}
+        }
+        var cleanup = eff.cb();
+        if (typeof cleanup === 'function') {
+          eff.cleanup = cleanup;
+        }
+      }
+    }
+
+    if (pendingRender) {
+      pendingRender = false;
+      renderRoot();
+    }
+  }
+
+  window.React = {
+    createElement: createElement,
+    Fragment: Fragment,
+    useState: useState,
+    useEffect: useEffect,
+    useMemo: useMemo,
+    Children: { toArray: toArray },
+    StrictMode: Fragment
+  };
+
+  window.ReactDOM = {
+    createRoot: function(container) {
+      rootContainer = container;
+      return {
+        render: function(vnode) {
+          rootVNode = vnode;
+          renderRoot();
+        }
+      };
+    }
+  };
+})();
+
+const { useState, useEffect, useMemo } = React;
+
+// ============================================================================
+// INLINE SVG ICON COMPONENTS (Lucide Icons — Zero External Dependency Failure)
+// ============================================================================
+function createIcon(paths) {
+  return function IconComponent({ className = "w-5 h-5" }) {
+    return React.createElement(
+      "svg",
+      {
+        xmlns: "http://www.w3.org/2000/svg",
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "2",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        className: className
+      },
+      ...paths.map((d, i) => React.createElement("path", { key: i, d: d }))
+    );
+  };
+}
+
+const Compass = createIcon(["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z", "m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"]);
+const Briefcase = createIcon(["M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16", "M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"]);
+const Sparkles = createIcon(["m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z", "M5 3v4", "M3 5h4"]);
+const Rocket = createIcon(["M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z", "m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"]);
+const GraduationCap = createIcon(["M22 10v6M2 10l10-5 10 5-10 5z", "M6 12v5c3 3 9 3 12 0v-5"]);
+const Wrench = createIcon(["M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"]);
+const Laptop = createIcon(["M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"]);
+const Building2 = createIcon(["M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z", "M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2", "M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2", "M10 6h4", "M10 10h4", "M10 14h4", "M10 18h4"]);
+const Clock = createIcon(["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z", "M12 6v6l4 2"]);
+const Wallet = createIcon(["M21 12V7H5a2 2 0 0 1 0-4h14v4", "M3 5v14a2 2 0 0 0 2 2h16v-5", "M18 12a2 2 0 0 0 0 4h4v-4Z"]);
+const ShieldCheck = createIcon(["M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z", "m9 12 2 2 4-4"]);
+const Send = createIcon(["m22 2-7 20-4-9-9-4Z", "M22 2 11 13"]);
+const ChevronRight = createIcon(["m9 18 6-6-6-6"]);
+const ChevronLeft = createIcon(["m15 18-6-6 6-6"]);
+const CheckCircle2 = createIcon(["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z", "m9 12 2 2 4-4"]);
+const Check = createIcon(["M20 6 9 17l-5-5"]);
+const User = createIcon(["M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"]);
+const MapPin = createIcon(["M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z", "M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"]);
+const Phone = createIcon(["M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"]);
+const MessageSquare = createIcon(["M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"]);
+const Sliders = createIcon(["M4 21v-7", "M4 10V3", "M12 21v-9", "M12 8V3", "M20 21v-5", "M20 12V3", "M2 14h4", "M10 8h4", "M18 16h4"]);
+const Award = createIcon(["M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z", "M8.21 13.89 7 23l5-3 5 3-1.21-9.12"]);
+const HeartHandshake = createIcon(["M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"]);
+const Sun = createIcon(["M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M12 2v2", "M12 20v2", "m4.93 4.93 1.41 1.41", "m17.66 17.66 1.41 1.41", "M2 12h2", "M20 12h2", "m6.34 17.66-1.41 1.41", "m19.07 4.93-1.41 1.41"]);
+const Moon = createIcon(["M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"]);
+const QrCode = createIcon(["M3 3h6v6H3z", "M15 3h6v6h-6z", "M3 15h6v6H3z", "M15 15h6v6h-6z"]);
+const Share2 = createIcon(["M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "m8.59 13.51 6.83 3.98", "m15.41 6.51-6.82 3.98"]);
+const Download = createIcon(["M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", "m7 10 5 5 5-5", "M12 15V3"]);
+const Edit3 = createIcon(["M12 20h9", "M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"]);
+const EyeOff = createIcon(["M9.88 9.88a3 3 0 1 0 4.24 4.24", "M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68", "M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61", "m2 2 20 20"]);
+const Eye = createIcon(["M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z", "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"]);
+const Lock = createIcon(["M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z", "M7 11V7a5 5 0 0 1 10 0v4"]);
+const LayoutDashboard = createIcon(["M3 3h7v9H3z", "M14 3h7v5h-7z", "M14 12h7v9h-7z", "M3 16h7v5H3z"]);
+const Search = createIcon(["M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z", "m21 21-4.3-4.3"]);
+const Filter = createIcon(["M22 3H2l8 9.46V19l4 2v-8.54L22 3z"]);
+const FileSpreadsheet = createIcon(["M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z", "M8 13h2", "M14 13h2", "M8 17h2", "M14 17h2"]);
+const RefreshCw = createIcon(["M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8", "M21 3v5h-5", "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16", "M8 16H3v5"]);
+const WifiOff = createIcon(["m2 2 20 20", "M8.5 16.5a5 5 0 0 1 7 0", "M2 8.82a15 15 0 0 1 4.17-2.65", "M10.66 5c4.01-.36 8.14.9 11.34 3.76", "M16.85 11.25a10 10 0 0 1 2.22 1.68", "M5 13a10 10 0 0 1 5.24-2.76", "M12 20h.01"]);
+const AlertCircle = createIcon(["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z", "M12 8v4", "M12 16h.01"]);
+const Terminal = createIcon(["m4 17 6-6-6-6", "M12 19h8"]);
+const Server = createIcon(["M4 2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z", "M4 14h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z", "M6 6h.01", "M6 18h.01"]);
+const ArrowUpRight = createIcon(["M7 7h10v10", "M7 17 17 7"]);
+const Layers = createIcon(["m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z", "m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65", "m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"]);
+const Target = createIcon(["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z", "M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z", "M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"]);
+const TrendingUp = createIcon(["m22 7-8.5 8.5-5-5L2 17", "M16 7h6v6"]);
+const Users = createIcon(["M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"]);
+const BookOpen = createIcon(["M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z", "M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"]);
+const Cpu = createIcon(["M4 4h16v16H4z", "M9 9h6v6H9z", "M15 2v2", "M15 20v2", "M2 15h2", "M2 9h2", "M20 15h2", "M20 9h2", "M9 2v2", "M9 20v2"]);
+const ShoppingBag = createIcon(["M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z", "M3 6h18", "M16 10a4 4 0 0 1-8 0"]);
+const Hammer = createIcon(["m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9", "M17.64 15 22 10.64", "m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"]);
+const Truck = createIcon(["M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2", "M15 18H9", "M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14", "M17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"]);
+const Stethoscope = createIcon(["M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3", "M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4", "M20 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"]);
+const Sprout = createIcon(["M7 20h10", "M10 20c5.5-2.5.8-6.4 3-10", "M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z", "M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"]);
+const Scissors = createIcon(["M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M8.12 8.12 12 12", "M20 4 8.12 15.88", "M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M14.8 14.8 20 20"]);
+const Utensils = createIcon(["M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2", "M7 2v20", "M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"]);
+const HelpCircle = createIcon(["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z", "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3", "M12 17h.01"]);
+const X = createIcon(["M18 6 6 18", "m6 6 12 12"]);
+const Plus = createIcon(["M5 12h14", "M12 5v14"]);
+const LogOut = createIcon(["M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", "m16 17 5-5-5-5", "M21 12H9"]);
+const CheckSquare = createIcon(["m9 11 3 3L22 4", "M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"]);
+
+// ============================================================================
+// SELF-CONTAINED SVG CHART COMPONENTS (Recharts Drop-In Replacement)
+// ============================================================================
+function ResponsiveContainer({ children }) {
+  return React.createElement("div", { className: "w-full h-full flex items-center justify-center overflow-hidden" }, children);
+}
+function CartesianGrid() { return null; }
+function XAxis() { return null; }
+function YAxis() { return null; }
+function Tooltip() { return null; }
+function Cell() { return null; }
+function Pie() { return null; }
+function Bar() { return null; }
+function Area() { return null; }
+
+function PieChart({ children }) {
+  const arr = React.Children.toArray(children);
+  const pieEl = arr.find((c) => c && c.props && Array.isArray(c.props.data));
+  const data = (pieEl && pieEl.props.data) || [];
+  const colors = ['#059669', '#10231E', '#84CC16', '#0D9488', '#3B82F6', '#F59E0B'];
+  const total = data.reduce((sum, d) => sum + (Number(d.value) || 0), 0) || 1;
+
+  return React.createElement(
+    "div",
+    { className: "w-full h-full flex flex-col justify-center gap-2.5 px-2" },
+    data.map((item, idx) => {
+      const val = Number(item.value) || 0;
+      const pct = Math.round((val / total) * 100);
+      return React.createElement(
+        "div",
+        { key: idx, className: "space-y-1" },
+        React.createElement(
+          "div",
+          { className: "flex items-center justify-between text-xs font-bold" },
+          React.createElement(
+            "span",
+            { className: "flex items-center gap-2" },
+            React.createElement("span", {
+              className: "w-3 h-3 rounded-full inline-block",
+              style: { backgroundColor: colors[idx % colors.length] }
+            }),
+            item.name
+          ),
+          React.createElement("span", null, val + " ta (" + pct + "%)")
+        ),
+        React.createElement(
+          "div",
+          { className: "w-full h-2.5 bg-slate-500/15 rounded-full overflow-hidden" },
+          React.createElement("div", {
+            className: "h-full rounded-full transition-all duration-500",
+            style: { width: Math.max(pct, 6) + "%", backgroundColor: colors[idx % colors.length] }
+          })
+        )
+      );
+    })
+  );
+}
+
+function BarChart({ data = [], layout, children }) {
+  const arr = React.Children.toArray(children);
+  const barEl = arr.find((c) => c && c.props && c.props.fill);
+  const fill = (barEl && barEl.props.fill) || '#059669';
+  const maxVal = Math.max(...data.map((d) => Number(d.count || d.value || 0)), 1);
+
+  if (layout === 'vertical') {
+    return React.createElement(
+      "div",
+      { className: "w-full h-full flex flex-col justify-center gap-2 px-1 overflow-y-auto" },
+      data.slice(0, 6).map((item, idx) => {
+        const val = Number(item.count || item.value || 0);
+        const pct = Math.round((val / maxVal) * 100);
+        return React.createElement(
+          "div",
+          { key: idx, className: "space-y-1" },
+          React.createElement(
+            "div",
+            { className: "flex justify-between text-xs font-bold" },
+            React.createElement("span", { className: "truncate max-w-[75%]" }, item.name),
+            React.createElement("span", null, val + " ta")
+          ),
+          React.createElement(
+            "div",
+            { className: "w-full h-2.5 bg-slate-500/15 rounded-full overflow-hidden" },
+            React.createElement("div", {
+              className: "h-full rounded-full transition-all duration-500",
+              style: { width: Math.max(pct, 8) + "%", backgroundColor: fill }
+            })
+          )
+        );
+      })
+    );
+  }
+
+  return React.createElement(
+    "div",
+    { className: "w-full h-full flex items-end justify-around gap-3 pt-6 pb-2 px-2" },
+    data.map((item, idx) => {
+      const val = Number(item.count || item.value || 0);
+      const pct = Math.round((val / maxVal) * 100);
+      return React.createElement(
+        "div",
+        { key: idx, className: "flex-1 flex flex-col items-center h-full justify-end gap-1.5" },
+        React.createElement("span", { className: "text-xs font-black" }, val),
+        React.createElement(
+          "div",
+          { className: "w-full max-w-[48px] bg-slate-500/15 rounded-t-xl flex items-end h-36 overflow-hidden" },
+          React.createElement("div", {
+            className: "w-full rounded-t-xl transition-all duration-500",
+            style: { height: Math.max(pct, 10) + "%", backgroundColor: fill }
+          })
+        ),
+        React.createElement("span", { className: "text-[11px] font-bold text-center leading-tight truncate max-w-[85px]" }, item.name)
+      );
+    })
+  );
+}
+
+function AreaChart({ data = [] }) {
+  const maxVal = Math.max(...data.map((d) => Number(d.count || 0)), 1);
+  return React.createElement(
+    "div",
+    { className: "w-full h-full flex items-end justify-around gap-3 pt-6 pb-2 px-2" },
+    data.map((item, idx) => {
+      const val = Number(item.count || 0);
+      const pct = Math.round((val / maxVal) * 100);
+      return React.createElement(
+        "div",
+        { key: idx, className: "flex-1 flex flex-col items-center h-full justify-end gap-1.5" },
+        React.createElement("span", { className: "text-xs font-black text-[#059669]" }, val + " ta"),
+        React.createElement(
+          "div",
+          { className: "w-full max-w-[54px] bg-[#059669]/15 rounded-t-2xl flex items-end h-36 overflow-hidden border-t-2 border-[#059669]" },
+          React.createElement("div", {
+            className: "w-full bg-gradient-to-t from-[#059669] to-[#D9F99D] rounded-t-xl transition-all duration-500",
+            style: { height: Math.max(pct, 15) + "%" }
+          })
+        ),
+        React.createElement("span", { className: "text-xs font-bold" }, item.date)
+      );
+    })
+  );
+}
+
+// ============================================================================
+// TURLAR VA INTERFEYSLAR (TypeScript)
+// ============================================================================
+
+// ============================================================================
+// 5 TA BOSQICH (VISUAL JOURNEY STAGES)
+// ============================================================================
+const JOURNEY_STAGES = [{
+  num: '01',
+  id: 1,
+  title: 'Bugungi holatingiz',
+  short: 'Holat'
+}, {
+  num: '02',
+  id: 2,
+  title: 'Qobiliyatlaringiz',
+  short: 'Qobiliyat'
+}, {
+  num: '03',
+  id: 3,
+  title: 'Maqsadlaringiz',
+  short: 'Maqsad'
+}, {
+  num: '04',
+  id: 4,
+  title: 'Sizga kerakli yordam',
+  short: 'Ko‘mak'
+}, {
+  num: '05',
+  id: 5,
+  title: 'Bog‘lanish va natija',
+  short: 'Xarita'
+}];
+
+// Bosqichlar orasidagi emotsional mikro-interaksiya xabarlari
+const STAGE_TRANSITION_QUOTES = {
+  2: {
+    quote: '“Har bir katta o‘zgarish kichik qadamdan boshlanadi.”',
+    sub: 'Endi mavjud bilim va kuchli tomonlaringizni aniqlaymiz.'
+  },
+  3: {
+    quote: '“Yangi kasb — yangi imkoniyat.”',
+    sub: 'Qaysi yo‘nalish va ish sharoiti sizga mos kelishini belgilaymiz.'
+  },
+  4: {
+    quote: '“Javoblaringiz sizga mos tavsiyalarni shakllantirishga yordam bermoqda.”',
+    sub: 'Yana bir necha qadam qoldi! Sizga qanday amaliy yordam kerakligini tanlang.'
+  }
+};
+
+// ============================================================================
+// ADAPTIVE SMART QUESTION BANK (18 TA PARAMETR + CONDITIONAL BRANCHING)
+// ============================================================================
+const SMART_QUESTIONS = [
+// 01 — BUGUNGI HOLATINGIZ
+{
+  id: 'lifeStage',
+  stageNumber: 1,
+  title: 'Hozir hayotingizning qaysi bosqichidasiz?',
+  subtitle: 'Bugungi holatingizga eng yaqin bo‘lgan yo‘nalishni tanlang — savollar sizga moslashadi.',
+  uiType: 'hero_cards',
+  shouldShow: () => true,
+  options: [{
+    label: 'Ish qidiryapman',
+    value: 'seeking_job',
+    desc: 'Doimiy va barqaror daromadli ish o‘rniga joylashmoqchiman',
+    icon: Briefcase,
+    tag: 'Faol qidiruv'
+  }, {
+    label: 'Ishlayman, lekin yaxshiroq imkoniyat izlayapman',
+    value: 'employed_upgrading',
+    desc: 'Maoshimni oshirish yoki yuqoriroq pog‘onaga chiqishni istayman',
+    icon: TrendingUp,
+    tag: 'Karyera o‘sishi'
+  }, {
+    label: 'Yangi kasb o‘rganmoqchiman',
+    value: 'learning_profession',
+    desc: 'Zamonaviy hunar yoki raqamli kasb egasi bo‘lmoqchiman',
+    icon: GraduationCap,
+    tag: 'Ta’lim va hunar'
+  }, {
+    label: 'O‘z biznesimni boshlamoqchiman',
+    value: 'starting_business',
+    desc: 'Tadbirkorlik, oilaviy biznes yoki hunarmandchilikni yo‘lga qo‘ymoqchiman',
+    icon: Rocket,
+    tag: 'Tadbirkorlik'
+  }, {
+    label: 'Qo‘shimcha daromad topmoqchiman',
+    value: 'extra_income',
+    desc: 'Asosiy ish yoki o‘qishdan bo‘sh vaqtda daromad izlayapman',
+    icon: Wallet,
+    tag: 'Moslashuvchan'
+  }, {
+    label: 'Hozircha o‘z yo‘nalishimni aniqlay olmadim',
+    value: 'exploring_path',
+    desc: 'Qobiliyatimga mos kasbiy yo‘nalish va maslahat olishni xohlayman',
+    icon: Compass,
+    tag: 'Kashfiyot'
+  }]
+}, {
+  id: 'employmentStatus',
+  stageNumber: 1,
+  title: 'Hozirgi bandlik holatingiz qanday?',
+  subtitle: 'Rasmiy yoki norasmiy mehnat faoliyatingiz holatini belgilang.',
+  uiType: 'icon_cards',
+  shouldShow: () => true,
+  options: [{
+    label: 'Ishsizman (Ish izlayapman)',
+    value: 'Ish izlamoqda',
+    desc: 'Hozirda doimiy ish joyim yo‘q',
+    icon: Search
+  }, {
+    label: 'Doimiy ish joyim bor',
+    value: 'Doimiy ishda',
+    desc: 'Korxona yoki tashkilotda ishlayman',
+    icon: Building2
+  }, {
+    label: 'Vaqtinchalik / Mavsumiy ishda',
+    value: 'Vaqtinchalik band',
+    desc: 'Kunlik yoki mavsumiy buyurtmalarda',
+    icon: Clock
+  }, {
+    label: 'O‘zini o‘zi band qilganman',
+    value: 'O‘zini o‘zi band qilgan',
+    desc: 'Yakka tartibda xizmat ko‘rsataman yoki hunarmandman',
+    icon: Wrench
+  }, {
+    label: 'Talaba / O‘quvchiman',
+    value: 'Talaba',
+    desc: 'Ta’lim muassasasida tahsil olaman',
+    icon: GraduationCap
+  }, {
+    label: 'Uy bekasi / Parvarish ta’tilida',
+    value: 'Uy bekasi',
+    desc: 'Uydan ishlash yoki yangi hunar o‘rganish istagida',
+    icon: HeartHandshake
+  }]
+}, {
+  id: 'unemploymentDuration',
+  stageNumber: 1,
+  title: 'Qancha vaqtdan beri ish izlayapsiz?',
+  subtitle: 'Ish izlash davomiyligi sizga mos tezkor choralarni belgilashga yordam beradi.',
+  uiType: 'single_choice',
+  // CONDITIONAL BRANCHING: Faqat ish qidirayotgan, vaqtinchalik band yoki yo'nalish izlayotganlarga ko'rinadi
+  shouldShow: a => a.lifeStage === 'seeking_job' || a.lifeStage === 'exploring_path' || a.employmentStatus === 'Ish izlamoqda' || a.employmentStatus === 'Vaqtinchalik band',
+  options: [{
+    label: 'Yaqinda boshladim (1 oygacha)',
+    value: '1 oygacha',
+    desc: 'Yangi vakansiyalarni ko‘rib chiqyapman'
+  }, {
+    label: '1 oydan 3 oygacha',
+    value: '1–3 oy',
+    desc: 'Bir nechta joyga murojaat qildim'
+  }, {
+    label: '3 oydan 6 oygacha',
+    value: '3–6 oy',
+    desc: 'Mos ish topishda qiyinchilik bo‘lmoqda'
+  }, {
+    label: '6 oydan 1 yilgacha',
+    value: '6–12 oy',
+    desc: 'Kasbiy ko‘mak va yo‘naltirishga ehtiyojim bor'
+  }, {
+    label: '1 yildan ortiq vaqt',
+    value: '1 yildan ortiq',
+    desc: 'Yangi kasb o‘rganish yoki qayta tayyorlov zarur'
+  }]
+},
+// 02 — QOBILIYATLARINGIZ
+{
+  id: 'educationLevel',
+  stageNumber: 2,
+  title: 'Ma’lumotingiz darajasi qanday?',
+  subtitle: 'Tugatgan yoki hozirda o‘qiyotgan ta’lim bosqichingizni tanlang.',
+  uiType: 'icon_cards',
+  shouldShow: () => true,
+  options: [{
+    label: 'O‘rta ma’lumot',
+    value: 'O‘rta',
+    desc: 'Maktab (9 yoki 11-sinf)',
+    icon: BookOpen
+  }, {
+    label: 'O‘rta maxsus / Kasb-hunar',
+    value: 'O‘rta maxsus',
+    desc: 'Kollej, texnikum yoki kasb maktabi',
+    icon: Wrench
+  }, {
+    label: 'Tugallanmagan oliy',
+    value: 'Tugallanmagan oliy',
+    desc: 'Oliygoh talabasi',
+    icon: GraduationCap
+  }, {
+    label: 'Oliy ma’lumot (Bakalavr / Magistr)',
+    value: 'Oliy ma’lumot',
+    desc: 'Universitet yoki institut bitiruvchisi',
+    icon: Award
+  }]
+}, {
+  id: 'currentProfession',
+  stageNumber: 2,
+  title: 'Hozirgi kasbingiz yoki qo‘lingizdan keladigan asosiy ish?',
+  subtitle: 'Mavjud mutaxassisligingizni yozing yoki quyidagi tayyor variantlardan birini bosing.',
+  uiType: 'short_text_with_chips',
+  placeholder: 'Masalan: Elektrik, Tikuvchi, Hisobchi, SMM mutaxassisi...',
+  shouldShow: () => true,
+  options: [{
+    label: 'Elektrik va montajchi',
+    value: 'Elektrik'
+  }, {
+    label: 'Tikuvchi va bichuvchi',
+    value: 'Tikuvchi'
+  }, {
+    label: 'Haydovchi (B, C, D toifa)',
+    value: 'Haydovchi'
+  }, {
+    label: 'Sotuv va savdo xodimi',
+    value: 'Sotuv menejeri'
+  }, {
+    label: 'Hisobchi / Buxgalter',
+    value: 'Buxgalter'
+  }, {
+    label: 'Quruvchi / Usta',
+    value: 'Qurilish ustasi'
+  }, {
+    label: 'Oshpaz / Qandolatchi',
+    value: 'Oshpaz'
+  }, {
+    label: 'O‘qituvchi / Tarbiyachi',
+    value: 'Pedagog'
+  }, {
+    label: 'IT / Kompyuter operatori',
+    value: 'Kompyuter operatori'
+  }, {
+    label: 'Hozircha aniq kasbim yo‘q',
+    value: 'Aniq kasbi yo‘q'
+  }]
+}, {
+  id: 'experienceYears',
+  stageNumber: 2,
+  title: 'Mehnat yoki hunar tajribangiz necha yil?',
+  subtitle: 'Slayderni surib, umumiy ish tajribangizni belgilang (rasmiy va norasmiy tajriba hisobga olinadi).',
+  uiType: 'slider',
+  shouldShow: () => true,
+  sliderConfig: {
+    min: 0,
+    max: 15,
+    step: 1,
+    unit: 'yil tajriba',
+    marks: [{
+      value: 0,
+      label: 'Tajribasiz (0)'
+    }, {
+      value: 2,
+      label: '1–2 yil'
+    }, {
+      value: 5,
+      label: '5 yil'
+    }, {
+      value: 10,
+      label: '10 yil'
+    }, {
+      value: 15,
+      label: '15+ yil'
+    }]
+  }
+}, {
+  id: 'skills',
+  stageNumber: 2,
+  title: 'O‘zingizda mavjud bo‘lgan ko‘nikmalarni belgilang',
+  subtitle: 'Sizda bor bo‘lgan amaliy va shaxsiy ko‘nikmalarni tanlang (bir nechta tanlash mumkin).',
+  uiType: 'skill_chips',
+  shouldShow: () => true,
+  options: [{
+    label: 'Mijozlar bilan muloqot',
+    value: 'Mijozlar bilan muloqot',
+    tag: 'Soft skill'
+  }, {
+    label: 'Kompyuter va Office dasturlari',
+    value: 'Office dasturlari',
+    tag: 'Raqamli'
+  }, {
+    label: 'Ijtimoiy tarmoqlar (Telegram/Instagram)',
+    value: 'SMM va Telegram yuritish',
+    tag: 'Raqamli'
+  }, {
+    label: 'Sotuv va muzokara olib borish',
+    value: 'Sotuv ko‘nikmasi',
+    tag: 'Biznes'
+  }, {
+    label: 'Texnika va uskunalarni ta’mirlash',
+    value: 'Texnik ta’mirlash',
+    tag: 'Amaliy'
+  }, {
+    label: 'Tikuvchilik va qo‘l mehnati',
+    value: 'Tikuvchilik va hunarmandchilik',
+    tag: 'Hunar'
+  }, {
+    label: 'Avtomobil boshqarish',
+    value: 'Avtomobil boshqarish',
+    tag: 'Transport'
+  }, {
+    label: 'Hisob-kitob va moliyaviy tartib',
+    value: 'Hisob-kitob',
+    tag: 'Moliya'
+  }, {
+    label: 'Chet tillarini bilish (Rus/Ingliz)',
+    value: 'Xorijiy tillar',
+    tag: 'Til'
+  }, {
+    label: 'Jamoani boshqarish',
+    value: 'Jamoani boshqarish',
+    tag: 'Liderlik'
+  }]
+}, {
+  id: 'digitalLiteracy',
+  stageNumber: 2,
+  title: 'Kompyuter va raqamli texnologiyalar savodxonligingiz qanday?',
+  subtitle: 'Raqamli ko‘nikma darajangizni 1 dan 5 gacha baholang.',
+  uiType: 'slider',
+  shouldShow: () => true,
+  sliderConfig: {
+    min: 1,
+    max: 5,
+    step: 1,
+    unit: 'daraja (5 ballik tizimda)',
+    marks: [{
+      value: 1,
+      label: '1 — Faqat smartfon'
+    }, {
+      value: 2,
+      label: '2 — Boshlang‘ich'
+    }, {
+      value: 3,
+      label: '3 — Word/Excel va Internet'
+    }, {
+      value: 4,
+      label: '4 — Ilg‘or foydalanuvchi'
+    }, {
+      value: 5,
+      label: '5 — IT / Dasturlash / Dizayn'
+    }]
+  }
+},
+// 03 — MAQSADLARINGIZ
+{
+  id: 'interestSectors',
+  stageNumber: 3,
+  title: 'Qaysi kasbiy sohalar sizni ko‘proq qiziqtiradi?',
+  subtitle: 'Kelajakda ishlash, o‘rganish yoki biznes boshlashni istagan yo‘nalishlaringizni tanlang.',
+  uiType: 'visual_categories',
+  shouldShow: () => true,
+  options: [{
+    label: 'IT va texnologiyalar',
+    value: 'IT va texnologiyalar',
+    desc: 'Dasturlash, dizayn, SMM, operatorlik',
+    icon: Cpu
+  }, {
+    label: 'Savdo va e-tijorat',
+    value: 'Savdo va marketing',
+    desc: 'Marketpleyslar, chakana savdo, sotuv',
+    icon: ShoppingBag
+  }, {
+    label: 'Ishlab chiqarish va hunar',
+    value: 'Ishlab chiqarish',
+    desc: 'Zavod, sex, mebel va maishiy ishlab chiqarish',
+    icon: Wrench
+  }, {
+    label: 'Tikuvchilik va tekstil',
+    value: 'Tikuvchilik va dizayn',
+    desc: 'Kiyim-kechak, moda, kasanachilik',
+    icon: Scissors
+  }, {
+    label: 'Qurilish va muhandislik',
+    value: 'Qurilish va ta’mirlash',
+    desc: 'Arxitektura, ta’mirlash, elektr va santexnika',
+    icon: Hammer
+  }, {
+    label: 'Transport va logistika',
+    value: 'Transport va logistika',
+    desc: 'Yetkazib berish, haydovchilik, ombor',
+    icon: Truck
+  }, {
+    label: 'Ta’lim va xorijiy tillar',
+    value: 'Ta’lim va tarbiya',
+    desc: 'Repetitorlik, bog‘cha, o‘quv markazi',
+    icon: GraduationCap
+  }, {
+    label: 'Xizmat ko‘rsatish va oshpazlik',
+    value: 'Xizmat ko‘rsatish va servis',
+    desc: 'Umumiy ovqatlanish, go‘zallik, servis',
+    icon: Utensils
+  }, {
+    label: 'Tibbiyot va parvarish',
+    value: 'Tibbiyot va salomatlik',
+    desc: 'Hamshiralik, dorixona, patronaj',
+    icon: Stethoscope
+  }, {
+    label: 'Agrobiznes va issiqxona',
+    value: 'Qishloq xo‘jaligi',
+    desc: 'Zamonaviy dehqonchilik va chorvachilik',
+    icon: Sprout
+  }]
+}, {
+  id: 'desiredWorkType',
+  stageNumber: 3,
+  title: 'Qanday ish formati va grafigi sizga qulay?',
+  subtitle: 'Hayot tarzingizga eng mos ish rejimini tanlang.',
+  uiType: 'icon_cards',
+  shouldShow: () => true,
+  options: [{
+    label: 'To‘liq stavka (Doimiy ish)',
+    value: 'To‘liq stavka',
+    desc: 'Barqaror 8 soatlik ish kuni',
+    icon: Briefcase
+  }, {
+    label: 'Moslashuvchan / Yarim stavka',
+    value: 'Moslashuvchan grafik',
+    desc: 'Kuniga 4–5 soat yoki erkin jadval',
+    icon: Clock
+  }, {
+    label: 'Masofaviy ish (Uydan / Onlayn)',
+    value: 'Masofaviy ish',
+    desc: 'Kompyuter yoki uyda kasanachilik orqali',
+    icon: Laptop
+  }, {
+    label: 'O‘z tadbirkorlik faoliyatim',
+    value: 'Shaxsiy tadbirkorlik',
+    desc: 'O‘z ustaxonam yoki xizmat nuqtamni ochish',
+    icon: Rocket
+  }]
+}, {
+  id: 'startReadiness',
+  stageNumber: 3,
+  title: 'Ish yoki o‘quv kursini qachondan boshlay olasiz?',
+  subtitle: 'Vaqt rejangiz va tayyorgarlik darajangizni belgilang.',
+  uiType: 'single_choice',
+  // CONDITIONAL BRANCHING: Ish izlovchi, kasb o'rganmoqchi yoki qo'shimcha daromad izlovchilar uchun
+  shouldShow: a => a.lifeStage === 'seeking_job' || a.lifeStage === 'learning_profession' || a.lifeStage === 'extra_income' || a.lifeStage === 'exploring_path',
+  options: [{
+    label: 'Darhol (shu haftadan boshlashga tayyorman)',
+    value: 'Darhol tayyor',
+    desc: 'Taklif bo‘lsa, ertadanoq kirishaman'
+  }, {
+    label: '1–2 hafta ichida',
+    value: '1–2 hafta ichida',
+    desc: 'Joriy ishlarimni tartibga solib boshlayman'
+  }, {
+    label: 'Kelasi oydan',
+    value: '1 oydan so‘ng',
+    desc: 'Reja asosida keyingi oydan qatnashaman'
+  }, {
+    label: 'Avval sharoit va taklif bilan tanishib chiqmoqchiman',
+    value: 'Taklifga qarab',
+    desc: 'Maslahat va shartlarni ko‘rib qaror qilaman'
+  }]
+}, {
+  id: 'entrepreneurshipGoal',
+  stageNumber: 3,
+  title: 'Tadbirkorlik faoliyatini qaysi bosqichda ko‘ryapsiz?',
+  subtitle: 'Biznes boshlash yoki kengaytirish bo‘yicha aniq maqsadingiz.',
+  uiType: 'single_choice',
+  // CONDITIONAL BRANCHING: Biznes boshlamoqchi bo'lganlar yoki o'zini o'zi band qilganlar uchun
+  shouldShow: a => a.lifeStage === 'starting_business' || a.desiredWorkType === 'Shaxsiy tadbirkorlik' || a.employmentStatus === 'O‘zini o‘zi band qilgan',
+  options: [{
+    label: 'Aniq biznes rejam bor — asbob-uskuna va sarmoya kerak',
+    value: 'Biznes rejasi tayyor',
+    desc: 'Uskuna xarid qilish yoki kichik sex ochish arafasidaman'
+  }, {
+    label: 'Uyda oilaviy tadbirkorlik / hunarmandchilik boshlamoqchiman',
+    value: 'Oilaviy tadbirkorlik',
+    desc: 'Kasanachilik, tikuvchilik, pishiriq yoki ustaxona'
+  }, {
+    label: 'Mavjud faoliyatimni rasmiylashtirib kengaytirmoqchiman',
+    value: 'Faoliyatni kengaytirish',
+    desc: 'Yangi ish o‘rni yaratish va bozorga chiqish'
+  }, {
+    label: 'G‘oyam bor, lekin biznesni yuritish bo‘yicha bilim kerak',
+    value: 'Biznes ta’lim va mentorlik kerak',
+    desc: 'Huquqiy, soliq va marketing maslahatiga muhtojman'
+  }]
+}, {
+  id: 'expectedSalaryMln',
+  stageNumber: 3,
+  title: 'Kutilayotgan oylik daromad yoki maosh miqdori?',
+  subtitle: 'Slayder yordamida o‘zingiz maqsad qilgan oylik daromad miqdorini belgilang (mln so‘mda).',
+  uiType: 'slider',
+  shouldShow: () => true,
+  sliderConfig: {
+    min: 2,
+    max: 15,
+    step: 0.5,
+    unit: 'mln so‘m / oyiga',
+    marks: [{
+      value: 2,
+      label: '2 mln'
+    }, {
+      value: 4,
+      label: '4 mln'
+    }, {
+      value: 6,
+      label: '6 mln'
+    }, {
+      value: 10,
+      label: '10 mln'
+    }, {
+      value: 15,
+      label: '15+ mln'
+    }]
+  }
+},
+// 04 — SIZGA KERAKLI YORDAM
+{
+  id: 'obstacles',
+  stageNumber: 4,
+  title: 'Maqsadingizga erishishda nima eng ko‘p to‘sqinlik qilmoqda?',
+  subtitle: 'Hal qilinishi zarur bo‘lgan asosiy to‘siqlarni belgilang (bir nechta tanlash mumkin).',
+  uiType: 'multi_choice',
+  shouldShow: () => true,
+  options: [{
+    label: 'Mahallamiz yaqinida mos ish o‘rinlari kam',
+    value: 'Mos ish o‘rinlari kamligi'
+  }, {
+    label: 'Zamonaviy kasbiy tajriba yoki ko‘nikma yetishmaydi',
+    value: 'Tajriba yetishmasligi'
+  }, {
+    label: 'Taklif qilinayotgan ish haqi ehtiyojni qoplamaydi',
+    value: 'Maosh pastligi'
+  }, {
+    label: 'Boshlang‘ich sarmoya yoki asbob-uskuna yo‘qligi',
+    value: 'Sarmoya va uskuna yo‘qligi'
+  }, {
+    label: 'Diplom yoki rasmiy malaka sertifikati yo‘qligi',
+    value: 'Sertifikat yo‘qligi'
+  }, {
+    label: 'Oilaviy sharoit / Yosh bola parvarishi',
+    value: 'Oilaviy sharoit'
+  }, {
+    label: 'Qayerdan va qanday boshlashni bilmaslik',
+    value: 'Yo‘nalish noaniqligi'
+  }]
+}, {
+  id: 'learnNewSkill',
+  stageNumber: 4,
+  title: 'Kasbiy o‘quv kurslarida qaysi shaklda qatnashish sizga qulay?',
+  subtitle: 'Yangi kasb o‘rganish yoki malaka oshirish uchun ma’qul formatni tanlang.',
+  uiType: 'icon_cards',
+  shouldShow: () => true,
+  options: [{
+    label: 'Kunduzgi amaliy kurslar (Monomarkaz / O‘quv markazi)',
+    value: 'Ha, kunduzgi amaliy kursda',
+    desc: 'Ustoz bilan yuzma-yuz amaliy mashg‘ulotlar',
+    icon: GraduationCap
+  }, {
+    label: 'Kechki yoki dam olish kunlari (Ishdan ajralmagan holda)',
+    value: 'Ha, kechki guruhda',
+    desc: 'Asosiy ish yoki o‘qishdan keyingi vaqtda',
+    icon: Clock
+  }, {
+    label: 'Masofaviy / Onlayn video kurslar',
+    value: 'Ha, onlayn formatda',
+    desc: 'Uydan chiqmasdan telefon yoki kompyuter orqali',
+    icon: Laptop
+  }, {
+    label: 'Hozircha kurs emas, to‘g‘ridan-to‘g‘ri ish amaliyoti kerak',
+    value: 'Faqat amaliy ish kerak',
+    desc: 'Ish jarayonida ustoz-shogird usulida o‘rganish',
+    icon: Briefcase
+  }]
+}, {
+  id: 'supportNeeded',
+  stageNumber: 4,
+  title: 'IMKON platformasi va mahalla mas’ullaridan qanday yordam kutasiz?',
+  subtitle: 'Siz uchun eng foydali bo‘ladigan amaliy ko‘mak turlarini belgilang.',
+  uiType: 'multi_choice',
+  shouldShow: () => true,
+  options: [{
+    label: 'Kasbiy kurslar va hunar o‘rganishga yo‘llanma',
+    value: 'Kasbiy kurslar'
+  }, {
+    label: 'Bo‘sh ish o‘rinlari va ish beruvchilar bilan bog‘lash',
+    value: 'Ish topishda ko‘mak'
+  }, {
+    label: 'Professional rezyume (CV) tayyorlash va suhbatga tayyorlov',
+    value: 'Rezyume tayyorlash'
+  }, {
+    label: 'Tadbirkorlik, subsidiya va mikrokredit bo‘yicha huquqiy maslahat',
+    value: 'Tadbirkorlik va subsidiya maslahati'
+  }, {
+    label: 'Uyda ishlash (kasanachilik va masofaviy buyurtmalar) topish',
+    value: 'Masofaviy va kasanachilik ishlari'
+  }, {
+    label: 'Kasbiy yo‘naltirish bo‘yicha mutaxassis bilan individual suhbat',
+    value: 'Kasbiy yo‘naltirish suhbati'
+  }]
+}];
+
+// ============================================================================
+// SHAXSIY IMKONIYATLAR PROFILI VA INDIVIDUAL YO'L XARITASI GENERATORI
+// (Asossiz foizlarsiz, inson qadrini baholamaydigan, faqat qiziqishga mos!)
+// ============================================================================
+function buildOpportunityProfile(answers) {
+  const sectors = answers.interestSectors || [];
+  const isIT = sectors.includes('IT va texnologiyalar') || answers.digitalLiteracy >= 4;
+  const isBiz = answers.lifeStage === 'starting_business' || answers.desiredWorkType === 'Shaxsiy tadbirkorlik' || (answers.supportNeeded || []).includes('Tadbirkorlik va subsidiya maslahati');
+  const isLearner = answers.lifeStage === 'learning_profession' || (answers.supportNeeded || []).includes('Kasbiy kurslar');
+  const isExperienced = answers.experienceYears >= 5 && answers.lifeStage === 'employed_upgrading';
+  let profileBadge = 'Yangi imkoniyat izlovchi';
+  let profileHeadline = 'Faol mehnat va barqaror daromad yo‘nalishi';
+  let profileSummary = 'Siz mavjud tajribangiz va qiziqishlaringiz asosida o‘zingizga mos barqaror ish o‘rni yoki qo‘shimcha daromad manbaini yo‘lga qo‘yishga tayyorsiz.';
+  let recommendedNextStep = 'Kasbiy yo‘naltirish bo‘yicha suhbat va hududiy ish beruvchilar bilan tanishuv.';
+  if (isBiz) {
+    profileBadge = 'Kelajak tadbirkori';
+    profileHeadline = 'Mustaqil biznes, hunarmandchilik va yangi qiymat yaratish';
+    profileSummary = 'Sizda o‘z ishingizni boshlash, oilaviy tadbirkorlik yoki xizmat ko‘rsatish faoliyatini yo‘lga qo‘yish ishtiyoqi yuqori.';
+    recommendedNextStep = 'Hokim yordamchisi bilan tadbirkorlik dasturlari va asbob-uskuna maslahati bo‘yicha uchrashuv.';
+  } else if (isIT) {
+    profileBadge = 'Raqamli kasblarga qiziquvchi';
+    profileHeadline = 'Zamonaviy texnologiyalar, IT va masofaviy xizmatlar';
+    profileSummary = 'Sizning raqamli qiziqishingiz zamonaviy axborot texnologiyalari, onlayn xizmatlar va masofaviy kasblarda muvaffaqiyat qozonish imkonini beradi.';
+    recommendedNextStep = 'Raqamli kasblar o‘quv dasturi va amaliy portfolio shakllantirish bo‘yicha yo‘naltirish.';
+  } else if (isExperienced) {
+    profileBadge = 'Tajribali mutaxassis';
+    profileHeadline = 'Malakani kengaytirish va yuqori daromadli bosqichga chiqish';
+    profileSummary = 'Ko‘p yillik amaliy tajribangizni rasmiy malaka sertifikati, ustoz-shogird dasturi yoki yuqoriroq mas’uliyatli lavozimga yo‘naltirish vaqti keldi.';
+    recommendedNextStep = 'Malakani sertifikatlash va yetakchi korxonalar mutaxassislar zaxirasiga kiritish.';
+  } else if (isLearner) {
+    profileBadge = 'Yangi kasb sari';
+    profileHeadline = 'Talab yuqori bo‘lgan zamonaviy kasb-hunarlarni egallash';
+    profileSummary = 'Yangi bilim va amaliy hunar o‘rganishga bo‘lgan intilishingiz mehnat bozorida uzoq muddatli barqarorlik poydevorini yaratadi.';
+    recommendedNextStep = 'Kasbiy o‘quv kurslari yo‘nalishini tanlash va amaliy ustaxona mashg‘ulotlariga yozilish.';
+  } else if (answers.lifeStage === 'employed_upgrading' || answers.lifeStage === 'extra_income') {
+    profileBadge = 'Kasbiy rivojlanish sari';
+    profileHeadline = 'Qo‘shimcha ko‘nikmalar va daromad manbalarini diversifikatsiya qilish';
+    profileSummary = 'Joriy faoliyatingizni saqlagan holda yangi malaka oshirish va moslashuvchan grafikda qo‘shimcha daromad topish imkoniyatiga egasiz.';
+    recommendedNextStep = 'Moslashuvchan grafikdagi loyihalar va malaka oshirish dasturlari bo‘yicha maslahat.';
+  }
+
+  // 5 qadamli Individual Roadmap (Vertikal Timeline)
+  let roadmapSteps = [{
+    num: '01',
+    title: 'Kuchli tomonlar va kasbiy maqsadni aniqlashtirish',
+    desc: `Tanlangan soha (${sectors.slice(0, 2).join(', ') || 'asosiy yo‘nalish'}) bo‘yicha mavjud ko‘nikmalarni inventarizatsiya qilish.`,
+    icon: Compass
+  }, {
+    num: '02',
+    title: 'Amaliy ko‘nikmalarni boyitish va malaka oshirish',
+    desc: `${answers.learnNewSkill || 'Qulay formatda'} qisqa muddatli amaliy mashg‘ulot yoki ustoz-shogird dasturini o‘tash.`,
+    icon: GraduationCap
+  }, {
+    num: '03',
+    title: 'Professional rezyume va amaliy namunalar tayyorlash',
+    desc: 'Tajriba va qo‘ldan keladigan ishlarni ish beruvchiga aniq ko‘rsatib beruvchi kasbiy profil tuzish.',
+    icon: Layers
+  }, {
+    num: '04',
+    title: 'Hududiy korxonalar va hamkorlar bilan bog‘lanish',
+    desc: `${answers.desiredWorkType || 'To‘liq stavka'} rejimida ishlash uchun mahalla bandlik tarmog‘i orqali suhbatlardan o‘tish.`,
+    icon: HeartHandshake
+  }, {
+    num: '05',
+    title: 'Barqaror faoliyatni boshlash va kasbiy o‘sish',
+    desc: 'Mehnat faoliyatini yo‘lga qo‘yish hamda daromadni bosqichma-bosqich oshirib borish.',
+    icon: Rocket
+  }];
+  if (isIT) {
+    roadmapSteps = [{
+      num: '01',
+      title: 'Kompyuter savodxonligini rivojlantirish',
+      desc: 'Asosiy raqamli vositalar, bulutli hujjatlar va internet xavfsizligi ko‘nikmalarini mustahkamlash.',
+      icon: Laptop
+    }, {
+      num: '02',
+      title: 'O‘ziga mos raqamli kasbni tanlash',
+      desc: 'Dasturlash, grafik dizayn, SMM, ma’lumotlar operatori yoki elektron tijorat yo‘nalishlaridan biriga fokuslanish.',
+      icon: Compass
+    }, {
+      num: '03',
+      title: 'Kasbiy kurslarni o‘rganish',
+      desc: 'Amaliy topshiriqlarga asoslangan o‘quv dasturlarida qatnashib, real loyihalar ustida ishlash.',
+      icon: GraduationCap
+    }, {
+      num: '04',
+      title: 'Portfolio va rezyume tayyorlash',
+      desc: 'Bajarilgan 3–5 ta namunaviy ishni jamlab, zamonaviy raqamli portfolio va CV shakllantirish.',
+      icon: Layers
+    }, {
+      num: '05',
+      title: 'Mavjud ish imkoniyatlarini izlash',
+      desc: 'Mahalliy korxonalar, IT-loyihalar va masofaviy buyurtmalar bo‘yicha amaliy faoliyatni boshlash.',
+      icon: Rocket
+    }];
+  } else if (isBiz) {
+    roadmapSteps = [{
+      num: '01',
+      title: 'Biznes yo‘nalishi va mahalliy talabni o‘rganish',
+      desc: `Mahallangizda (${sectors.slice(0, 2).join(', ') || 'xizmat va ishlab chiqarish'}) bo‘yicha aholi ehtiyojini tahlil qilish.`,
+      icon: Target
+    }, {
+      num: '02',
+      title: 'Xarajatlar, uskuna va xomashyo hisob-kitobi',
+      desc: 'Boshlang‘ich sarmoya, kerakli jihozlar va oylik xarajatlarning sodda biznes-rejasini tuzish.',
+      icon: Wallet
+    }, {
+      num: '03',
+      title: 'Tadbirkorlik va huquqiy asoslar bo‘yicha maslahat',
+      desc: 'O‘zini o‘zi band qilish, YTT yoki oilaviy korxona shakllaridan eng qulayini tanlash.',
+      icon: ShieldCheck
+    }, {
+      num: '04',
+      title: 'Moliyaviy ko‘mak va jihozlash imkoniyatlarini ko‘rib chiqish',
+      desc: 'Mahalla mas’uli bilan mavjud tadbirkorlik dasturlari tartibi bo‘yicha uchrashuv o‘tkazish.',
+      icon: Wrench
+    }, {
+      num: '05',
+      title: 'Ilk mijozlar va savdo kanallarini yo‘lga qo‘yish',
+      desc: 'Mahsulot yoki xizmatni mahalla hamda Telegram/onlayn platformalar orqali mijozlarga taqdim etish.',
+      icon: Rocket
+    }];
+  }
+  return {
+    profileBadge,
+    profileHeadline,
+    profileSummary,
+    recommendedNextStep,
+    roadmapSteps
+  };
+}
+
+// ============================================================================
+// DEMO REJIM UCHUN SUN'IY NAMUNA RESPONDENTLAR MA'LUMOTLARI
+// (Aniq "Demo namuna" deb belgilangan, rasmiy mahalla statistikasi emas)
+// ============================================================================
+const INITIAL_DEMO_SUBMISSIONS = [{
+  id: 'IMK-000121',
+  createdAt: '2026-11-28 10:15',
+  dateLabel: '28-Noy',
+  status: 'completed',
+  isAnonymous: false,
+  fullName: 'Sardorbek Karimov',
+  age: '23',
+  mahalla: 'Navbahor MFY',
+  phone: '+998 90 345 12 89',
+  preferredContactTime: '09:00 – 13:00',
+  additionalNotes: 'Kompyuter grafikasi va SMM bo‘yicha boshlang‘ich bilimim bor.',
+  employmentStatus: 'Ish izlamoqda',
+  unemploymentDuration: '1–3 oy',
+  educationLevel: 'O‘rta maxsus',
+  currentProfession: 'Kompyuter operatori',
+  experienceYears: 1,
+  skills: ['Office dasturlari', 'SMM va Telegram yuritish', 'Mijozlar bilan muloqot'],
+  digitalLiteracy: 4,
+  interestSectors: ['IT va texnologiyalar', 'Savdo va marketing'],
+  desiredWorkType: 'To‘liq stavka',
+  expectedSalaryMln: 4.5,
+  obstacles: ['Tajriba yetishmasligi', 'Mos ish o‘rinlari kamligi'],
+  learnNewSkill: 'Ha, kunduzgi amaliy kursda',
+  entrepreneurshipGoal: 'Yo‘q',
+  supportNeeded: ['Kasbiy kurslar', 'Ish topishda ko‘mak', 'Rezyume tayyorlash'],
+  profileBadge: 'Raqamli kasblarga qiziquvchi',
+  recommendedNextStep: 'Raqamli kasblar o‘quv dasturi va amaliy portfolio shakllantirish bo‘yicha yo‘naltirish.',
+  adminNote: 'Dizayn kursiga yo‘llanma berildi va mahalliy reklama agentligiga amaliyotga biriktirildi.'
+}, {
+  id: 'IMK-000122',
+  createdAt: '2026-11-29 14:40',
+  dateLabel: '29-Noy',
+  status: 'job_offered',
+  isAnonymous: false,
+  fullName: 'Dilnoza Rahimova',
+  age: '31',
+  mahalla: 'Bog‘ishamol MFY',
+  phone: '+998 93 512 77 44',
+  preferredContactTime: '14:00 – 18:00',
+  additionalNotes: 'Uyda tikuv mashinam bor, kasanachilik yoki sex ochishga qiziqaman.',
+  employmentStatus: 'Uy bekasi',
+  unemploymentDuration: '3–6 oy',
+  educationLevel: 'O‘rta maxsus',
+  currentProfession: 'Tikuvchi',
+  experienceYears: 6,
+  skills: ['Tikuvchilik va hunarmandchilik', 'Mijozlar bilan muloqot', 'Hisob-kitob'],
+  digitalLiteracy: 3,
+  interestSectors: ['Tikuvchilik va dizayn', 'Ishlab chiqarish'],
+  desiredWorkType: 'Shaxsiy tadbirkorlik',
+  expectedSalaryMln: 5.5,
+  obstacles: ['Sarmoya va uskuna yo‘qligi', 'Oilaviy sharoit'],
+  learnNewSkill: 'Ha, kechki guruhda',
+  entrepreneurshipGoal: 'Oilaviy tadbirkorlik',
+  supportNeeded: ['Tadbirkorlik va subsidiya maslahati', 'Masofaviy va kasanachilik ishlari'],
+  profileBadge: 'Kelajak tadbirkori',
+  recommendedNextStep: 'Hokim yordamchisi bilan tadbirkorlik dasturlari va asbob-uskuna maslahati bo‘yicha uchrashuv.',
+  adminNote: 'Tekstil korxonasi bilan kasanachilik shartnomasi taklif qilindi.'
+}, {
+  id: 'IMK-000123',
+  createdAt: '2026-11-29 17:20',
+  dateLabel: '29-Noy',
+  status: 'contacted',
+  isAnonymous: false,
+  fullName: 'Jamshid Tursunov',
+  age: '28',
+  mahalla: 'Mustaqillik MFY',
+  phone: '+998 99 801 65 32',
+  preferredContactTime: '18:00 – 20:00',
+  additionalNotes: 'Payvandlash va elektr montaj ishlarini yaxshi bilaman.',
+  employmentStatus: 'Vaqtinchalik band',
+  unemploymentDuration: '1–3 oy',
+  educationLevel: 'O‘rta maxsus',
+  currentProfession: 'Elektrik',
+  experienceYears: 5,
+  skills: ['Texnik ta’mirlash', 'Avtomobil boshqarish'],
+  digitalLiteracy: 2,
+  interestSectors: ['Qurilish va ta’mirlash', 'Ishlab chiqarish'],
+  desiredWorkType: 'To‘liq stavka',
+  expectedSalaryMln: 6.5,
+  obstacles: ['Sertifikat yo‘qligi', 'Maosh pastligi'],
+  learnNewSkill: 'Faqat amaliy ish kerak',
+  entrepreneurshipGoal: 'Yo‘q',
+  supportNeeded: ['Ish topishda ko‘mak', 'Kasbiy yo‘naltirish suhbati'],
+  profileBadge: 'Tajribali mutaxassis',
+  recommendedNextStep: 'Malakani sertifikatlash va yetakchi korxonalar mutaxassislar zaxirasiga kiritish.',
+  adminNote: 'Telefon orqali bog‘lanildi, chorshanba kuni qurilish tresti suhbatiga chaqirildi.'
+}, {
+  id: 'IMK-000124',
+  createdAt: '2026-11-30 11:05',
+  dateLabel: '30-Noy',
+  status: 'new',
+  isAnonymous: false,
+  fullName: 'Ali Valiyev',
+  age: '24',
+  mahalla: 'Namuna MFY',
+  phone: '+998 94 123 45 67',
+  preferredContactTime: '09:00 – 13:00',
+  additionalNotes: 'Elektr va zamonaviy texnologiyalarga qiziqaman.',
+  employmentStatus: 'Ish izlamoqda',
+  unemploymentDuration: '3–6 oy',
+  educationLevel: 'O‘rta maxsus',
+  currentProfession: 'Elektrik',
+  experienceYears: 2,
+  skills: ['Texnik ta’mirlash', 'Office dasturlari'],
+  digitalLiteracy: 3,
+  interestSectors: ['IT va texnologiyalar', 'Qurilish va ta’mirlash'],
+  desiredWorkType: 'To‘liq stavka',
+  expectedSalaryMln: 5.0,
+  obstacles: ['Tajriba yetishmasligi', 'Mos ish o‘rinlari kamligi'],
+  learnNewSkill: 'Ha, kunduzgi amaliy kursda',
+  entrepreneurshipGoal: 'Yo‘q',
+  supportNeeded: ['Kasbiy kurslar', 'Ish topishda ko‘mak', 'Rezyume tayyorlash'],
+  profileBadge: 'Raqamli kasblarga qiziquvchi',
+  recommendedNextStep: 'Kasbiy yo‘naltirish bo‘yicha suhbat.',
+  adminNote: ''
+}];
+const KANBAN_COLUMNS = [{
+  id: 'new',
+  title: 'Yangi',
+  badge: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30'
+}, {
+  id: 'reviewing',
+  title: 'Ko‘rib chiqilmoqda',
+  badge: 'bg-amber-500/15 text-amber-700 border-amber-500/30'
+}, {
+  id: 'contacted',
+  title: 'Bog‘lanildi',
+  badge: 'bg-sky-500/15 text-sky-700 border-sky-500/30'
+}, {
+  id: 'job_offered',
+  title: 'Ish taklif qilindi',
+  badge: 'bg-indigo-500/15 text-indigo-700 border-indigo-500/30'
+}, {
+  id: 'completed',
+  title: 'Yakunlandi',
+  badge: 'bg-teal-500/15 text-teal-700 border-teal-500/30'
+}];
+
+// ============================================================================
+// TELEFON RAQAM MASKASI (+998 XX XXX XX XX)
+// ============================================================================
+function formatUzbekPhone(input) {
+  const digits = input.replace(/\D/g, '');
+  let core = digits;
+  if (core.startsWith('998')) {
+    core = core.slice(3);
+  }
+  core = core.slice(0, 9);
+  if (core.length === 0) return '+998 ';
+  if (core.length <= 2) return `+998 ${core}`;
+  if (core.length <= 5) return `+998 ${core.slice(0, 2)} ${core.slice(2)}`;
+  if (core.length <= 7) return `+998 ${core.slice(0, 2)} ${core.slice(2, 5)} ${core.slice(5)}`;
+  return `+998 ${core.slice(0, 2)} ${core.slice(2, 5)} ${core.slice(5, 7)} ${core.slice(7, 9)}`;
+}
+
+// ============================================================================
+// TELEGRAM PROFESSIONAL ARIZA MATNI SHAKLLANTIRUVCHI
+// ============================================================================
+function formatTelegramMessageText(sub) {
+  const supportText = sub.supportNeeded.length > 0 ? sub.supportNeeded.join('\n') : 'Kasbiy yo‘naltirish';
+  const statusMap = {
+    new: '🟢 Yangi murojaat',
+    reviewing: '📋 Ko‘rib chiqilmoqda',
+    contacted: '📞 Bog‘lanildi',
+    job_offered: '💼 Ish taklif qilindi',
+    completed: '✅ Yakunlandi'
+  };
+  return [`━━━━━━━━━━━━━━`, `🟢 IMKON — YANGI MUROJAAT`, `━━━━━━━━━━━━━━`, `🆔 Ariza: ${sub.id}`, `📌 Holati: ${statusMap[sub.status]}`, `👤 FUQARO MA’LUMOTLARI`, `F.I.Sh.: ${sub.isAnonymous ? 'Anonim ishtirokchi' : sub.fullName || 'Ko‘rsatilmagan'}`, `Yoshi: ${sub.age || 'Ko‘rsatilmagan'}`, `Mahalla: ${sub.mahalla || 'Ko‘rsatilmagan'}`, `Telefon: ${sub.isAnonymous ? 'Anonim' : sub.phone || 'Ko‘rsatilmagan'}`, `💼 BANDLIK HOLATI`, `Holati: ${sub.employmentStatus}`, `Ishsizlik muddati: ${sub.unemploymentDuration || 'Band / So‘ralmadi'}`, `Ma’lumoti: ${sub.educationLevel}`, `Kasbi: ${sub.currentProfession}`, `🎯 QIZIQISHLARI`, `Yo‘nalish: ${sub.interestSectors.join(', ') || 'Ko‘rsatilmagan'}`, `Ish formati: ${sub.desiredWorkType}`, `Kutilayotgan maosh: ${sub.expectedSalaryMln} mln so‘m`, `📋 YORDAMGA EHTIYOJI`, supportText, `📌 TAVSIYA ETILGAN KEYINGI QADAM`, `${sub.recommendedNextStep}`, sub.adminNote ? `📝 ADMIN IZOHI: ${sub.adminNote}` : '', `✅ Ma’lumot yuborishga rozilik berilgan.`, `━━━━━━━━━━━━━━`].filter(Boolean).join('\n');
+}
+
+// ============================================================================
+// ORIGINAL MINIMALIST SVG LOGOTIP — "IMKON"
+// ============================================================================
+function ImkonLogo({
+  darkMode
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-3 select-none"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "relative w-11 h-11 rounded-2xl bg-[#10231E] flex items-center justify-center shadow-md border border-[#059669]/40 overflow-hidden"
+  }, /*#__PURE__*/React.createElement("svg", {
+    viewBox: "0 0 40 40",
+    className: "w-7 h-7",
+    fill: "none",
+    xmlns: "http://www.w3.org/2000/svg"
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M20 6C13.5 11.2 10 17.8 10 24.5C10 29.7 14.3 34 19.5 34C24.7 34 29 29.7 29 24.5",
+    stroke: "#059669",
+    strokeWidth: "3.2",
+    strokeLinecap: "round"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M20 30V13M20 13L14.5 18.5M20 13L25.5 18.5",
+    stroke: "#D9F99D",
+    strokeWidth: "3.2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "29",
+    cy: "11",
+    r: "3.5",
+    fill: "#D9F99D"
+  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: `font-black tracking-tight text-xl ${darkMode ? 'text-white' : 'text-[#10231E]'}`
+  }, "IMKON"), /*#__PURE__*/React.createElement("span", {
+    className: "text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#D9F99D] text-[#10231E]"
+  }, "Career Discovery")), /*#__PURE__*/React.createElement("p", {
+    className: `text-xs ${darkMode ? 'text-emerald-200/75' : 'text-[#10231E]/65'}`
+  }, "Kelajagingiz sari birinchi qadam")));
+}
+
+// ============================================================================
+// ASOSIY PLATFORMA KOMPONENTI
+// ============================================================================
+function App() {
+  // Mavzu, Tarmoq holati, Reduced Motion va Asosiy ko'rinish
+  const [darkMode, setDarkMode] = useState(false);
+  const [isOnline, setIsOnline] = useState(true);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [activeWorkspace, setActiveWorkspace] = useState('citizen');
+  const [integrationMode, setIntegrationMode] = useState('demo');
+  const [tgBotTokenInput, setTgBotTokenInput] = useState('');
+  const [tgChatIdInput, setTgChatIdInput] = useState('');
+  const [backendApiUrlInput, setBackendApiUrlInput] = useState('/api/submissions');
+  const [tgTestStatus, setTgTestStatus] = useState({
+    msg: ''
+  });
+  const [isTestingTg, setIsTestingTg] = useState(false);
+
+  // Viktorina holati
+  const [answers, setAnswers] = useState({
+    lifeStage: '',
+    employmentStatus: '',
+    unemploymentDuration: '',
+    educationLevel: '',
+    currentProfession: '',
+    experienceYears: 2,
+    skills: [],
+    digitalLiteracy: 3,
+    interestSectors: [],
+    desiredWorkType: '',
+    preferredSchedule: 'Kunduzgi',
+    startReadiness: 'Darhol tayyor',
+    expectedSalaryMln: 4.5,
+    obstacles: [],
+    learnNewSkill: '',
+    entrepreneurshipGoal: 'Yo‘q',
+    extraIncomeInterest: 'Ha',
+    remoteWorkCapability: 'Ha',
+    supportNeeded: []
+  });
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [citizenView, setCitizenView] = useState('quiz');
+  const [transitionBanner, setTransitionBanner] = useState(null);
+  const [validationMsg, setValidationMsg] = useState('');
+
+  // Bog'lanish formasi (faqat viktorina yakunida ixtiyoriy ochiladi)
+  const [contactForm, setContactForm] = useState({
+    wantsContact: false,
+    isAnonymous: false,
+    fullName: '',
+    age: '',
+    mahalla: '',
+    phone: '+998 ',
+    preferredContactTime: '09:00 – 13:00',
+    additionalNotes: '',
+    consentGiven: false
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [submittedRecord, setSubmittedRecord] = useState(null);
+  const [toastMessage, setToastMessage] = useState('');
+
+  // Modallar: QR kod, Arxitektura, Javoblarni tahrirlash
+  const [activeModal, setActiveModal] = useState(null);
+
+  // Admin Dashboard holati
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const [adminRole, setAdminRole] = useState('super_admin');
+  const [adminPassInput, setAdminPassInput] = useState('');
+  const [adminAuthError, setAdminAuthError] = useState('');
+  const [adminTab, setAdminTab] = useState('overview');
+  const [submissions, setSubmissions] = useState(INITIAL_DEMO_SUBMISSIONS);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [mahallaFilter, setMahallaFilter] = useState('all');
+  const [selectedTelegramSubId, setSelectedTelegramSubId] = useState('IMK-000124');
+  const [simulatedTgSender, setSimulatedTgSender] = useState('authorized_admin');
+  const [tgNoteDraft, setTgNoteDraft] = useState('');
+  const [tgActionFeedback, setTgActionFeedback] = useState('');
+
+  // Online/Offline va Reduced Motion kuzatuvchisi
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    try {
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      setPrefersReducedMotion(mq.matches);
+    } catch {
+      // ignore
+    }
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
+
+  // Vaqtga qarab shaxsiy murojaat (Dynamic Greeting)
+  const dynamicGreeting = useMemo(() => {
+    const hour = new Date().getHours();
+    if (hour >= 5 && hour < 12) return 'Xayrli tong! Yangi imkoniyatlar kuni muborak bo‘lsin.';
+    if (hour >= 12 && hour < 18) return 'Xayrli kun! Kelajagingiz sari muhim qadam qo‘ying.';
+    return 'Xayrli kech! O‘z imkoniyatlaringizni kashf etish uchun qulay fursat.';
+  }, []);
+
+  // Conditional Branching orqali faol savollar ro'yxati
+  const activeQuestions = useMemo(() => {
+    return SMART_QUESTIONS.filter(q => q.shouldShow(answers));
+  }, [answers]);
+  const safeQuestionIndex = Math.min(questionIndex, activeQuestions.length - 1);
+  const currentQuestion = activeQuestions[safeQuestionIndex];
+  const currentStageNum = citizenView === 'results' ? 5 : currentQuestion?.stageNumber || 1;
+
+  // Shaxsiy imkoniyatlar profili va yo'l xaritasi
+  const opportunityProfile = useMemo(() => buildOpportunityProfile(answers), [answers]);
+
+  // Toast ko'rsatish
+  const showToast = msg => {
+    setToastMessage(msg);
+    setTimeout(() => {
+      setToastMessage('');
+    }, 3200);
+  };
+
+  // Javobni o'zgartirish
+  const handleSetAnswer = (key, value) => {
+    setValidationMsg('');
+    setAnswers(prev => ({
+      ...prev,
+      [key]: value
+    }));
+  };
+
+  // Ko'p tanlovli javobni almashtirish
+  const handleToggleArrayAnswer = (key, itemValue) => {
+    setValidationMsg('');
+    setAnswers(prev => {
+      const list = Array.isArray(prev[key]) ? prev[key] : [];
+      const exists = list.includes(itemValue);
+      return {
+        ...prev,
+        [key]: exists ? list.filter(x => x !== itemValue) : [...list, itemValue]
+      };
+    });
+  };
+
+  // Joriy savol to'ldirilganligini tekshirish
+  const isCurrentQuestionComplete = () => {
+    if (!currentQuestion) return false;
+    const val = answers[currentQuestion.id];
+    if (Array.isArray(val)) return val.length > 0;
+    if (typeof val === 'number') return true;
+    return typeof val === 'string' && val.trim().length > 0;
+  };
+
+  // Keyingi savolga o'tish (bosqich o'zgarganda emotsional mikro-interaksiya bilan)
+  const handleNextQuestion = () => {
+    if (!isCurrentQuestionComplete()) {
+      setValidationMsg('Davom etish uchun o‘zingizga mos variantni tanlang yoki kiriting.');
+      return;
+    }
+    setValidationMsg('');
+    if (safeQuestionIndex < activeQuestions.length - 1) {
+      const nextIdx = safeQuestionIndex + 1;
+      const prevStage = activeQuestions[safeQuestionIndex].stageNumber;
+      const nextStage = activeQuestions[nextIdx].stageNumber;
+      if (nextStage !== prevStage && STAGE_TRANSITION_QUOTES[nextStage] && !prefersReducedMotion) {
+        setTransitionBanner({
+          stageNum: nextStage,
+          ...STAGE_TRANSITION_QUOTES[nextStage]
+        });
+        setQuestionIndex(nextIdx);
+        setTimeout(() => {
+          setTransitionBanner(null);
+        }, 1800);
+      } else {
+        setQuestionIndex(nextIdx);
+      }
+    } else {
+      setCitizenView('results');
+    }
+  };
+  const handlePrevQuestion = () => {
+    setValidationMsg('');
+    setTransitionBanner(null);
+    if (citizenView === 'results') {
+      setCitizenView('quiz');
+      setQuestionIndex(activeQuestions.length - 1);
+      return;
+    }
+    if (safeQuestionIndex > 0) {
+      setQuestionIndex(safeQuestionIndex - 1);
+    }
+  };
+
+  // Shaxsiy imkoniyatlar xaritasini PNG rasm sifatida saqlash (Shaxsiy ma'lumotlarsiz!)
+  const handleDownloadOpportunityCardImage = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Orqa fon (#10231E -> #059669 organik dizayn)
+    ctx.fillStyle = '#10231E';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Dekorativ yorug'lik doirasi
+    const grad = ctx.createRadialGradient(880, 180, 40, 880, 180, 460);
+    grad.addColorStop(0, 'rgba(217, 249, 157, 0.22)');
+    grad.addColorStop(1, 'rgba(5, 150, 105, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Sarlavha bloki
+    ctx.fillStyle = '#D9F99D';
+    ctx.font = 'bold 28px Inter, sans-serif';
+    ctx.fillText('IMKON — KELAJAGINGIZ SARI BIRINCHI QADAM', 72, 95);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 54px Inter, sans-serif';
+    ctx.fillText('Sizning imkoniyatlar xaritangiz', 72, 165);
+
+    // Profil Badge kartochkasi
+    ctx.fillStyle = '#059669';
+    ctx.beginPath();
+    ctx.roundRect(72, 210, 936, 175, 28);
+    ctx.fill();
+    ctx.fillStyle = '#D9F99D';
+    ctx.font = 'bold 24px Inter, sans-serif';
+    ctx.fillText('SHAXSIY KASBIY PROFIL:', 110, 265);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 44px Inter, sans-serif';
+    ctx.fillText(opportunityProfile.profileBadge, 110, 322);
+    ctx.fillStyle = '#F7F8F5';
+    ctx.font = '22px Inter, sans-serif';
+    ctx.fillText(opportunityProfile.profileHeadline, 110, 360);
+
+    // Ko'nikmalar va Qiziqishlar
+    ctx.fillStyle = 'rgba(255,255,255,0.07)';
+    ctx.beginPath();
+    ctx.roundRect(72, 415, 936, 220, 24);
+    ctx.fill();
+    ctx.fillStyle = '#D9F99D';
+    ctx.font = 'bold 24px Inter, sans-serif';
+    ctx.fillText('TANLANGAN SOHALAR VA KO‘NIKMALAR', 110, 465);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '24px Inter, sans-serif';
+    const sectorsLine = 'Yo‘nalish: ' + (answers.interestSectors.join(', ') || 'Umumiy kasbiy rivojlanish');
+    ctx.fillText(sectorsLine.slice(0, 68), 110, 515);
+    const skillsLine = 'Ko‘nikmalar: ' + (answers.skills.join(', ') || answers.currentProfession || 'Shakllanmoqda');
+    ctx.fillText(skillsLine.slice(0, 68), 110, 560);
+    ctx.fillStyle = '#A7F3D0';
+    ctx.fillText(`Maqsadli ish formati: ${answers.desiredWorkType || 'To‘liq stavka'}`, 110, 605);
+
+    // 5 Qadamli Yo'l xaritasi
+    ctx.fillStyle = '#D9F99D';
+    ctx.font = 'bold 26px Inter, sans-serif';
+    ctx.fillText('INDIVIDUAL RIVOJLANISH YO‘L XARITASI (5 QADAM)', 72, 695);
+    opportunityProfile.roadmapSteps.forEach((step, idx) => {
+      const y = 730 + idx * 102;
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.beginPath();
+      ctx.roundRect(72, y, 936, 86, 18);
+      ctx.fill();
+      ctx.fillStyle = '#D9F99D';
+      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.fillText(step.num, 102, y + 53);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 24px Inter, sans-serif';
+      ctx.fillText(step.title.slice(0, 56), 165, y + 40);
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '19px Inter, sans-serif';
+      ctx.fillText(step.desc.slice(0, 78), 165, y + 68);
+    });
+
+    // Maxfiylik kafolati (Shaxsiy ma'lumotlar yo'q)
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '20px Inter, sans-serif';
+    ctx.fillText('Maxfiylik himoyalangan: Ushbu kartochkada ism, telefon va shaxsiy ma’lumotlar aks etmaydi.', 72, 1295);
+    const link = document.createElement('a');
+    link.download = 'IMKON_Imkoniyatlar_Xaritasi.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('Natija kartochkasi (shaxsiy ma’lumotlarsiz) rasm sifatida yuklab olindi!');
+  };
+
+  // Havolani ulashish
+  const handleShareLink = async () => {
+    const shareText = 'IMKON — Kelajagingiz sari birinchi qadam. Bir necha daqiqada o‘zingizga mos kasbiy imkoniyatlar xaritasini aniqlang!';
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('Platforma havolasi nusxalandi!');
+        return;
+      }
+    } catch {
+      // fallback
+    }
+    const input = document.createElement('textarea');
+    input.value = `${shareText} ${window.location.href}`;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand('copy');
+    document.body.removeChild(input);
+    showToast('Platforma havolasi nusxalandi!');
+  };
+
+  // Murojaatni yuborish (POST /api/submissions yoki Demo Simulyatsiya)
+  const handleApplicationSubmit = async () => {
+    setSubmitError('');
+    if (!isOnline) {
+      setSubmitError('Internet aloqasi uzilgan. Iltimos, tarmoqqa ulanib qayta urinib ko‘ring.');
+      return;
+    }
+    if (!contactForm.isAnonymous) {
+      if (!contactForm.fullName.trim()) {
+        setSubmitError('Iltimos, ism va familiyangizni kiriting yoki “Anonim yuborish” rejimini tanlang.');
+        return;
+      }
+      const digits = contactForm.phone.replace(/\D/g, '');
+      if (digits.length < 12) {
+        setSubmitError('Iltimos, telefon raqamingizni to‘liq kiriting (+998 XX XXX XX XX).');
+        return;
+      }
+    }
+    if (!contactForm.mahalla.trim()) {
+      setSubmitError('Iltimos, yashash mahallangiz nomini kiriting yoki tanlang.');
+      return;
+    }
+    if (!contactForm.consentGiven) {
+      setSubmitError('Murojaatni yuborish uchun shaxsiy ma’lumotlarni qayta ishlash va administratorga yuborishga rozilik checkboxini belgilang.');
+      return;
+    }
+    setIsSubmitting(true);
+    const nextNumber = 124 + submissions.length;
+    const generatedId = `IMK-${String(nextNumber).padStart(6, '0')}`;
+    const idempotencyKey = `${generatedId}_${Date.now()}`;
+    const newRecord = {
+      id: generatedId,
+      createdAt: new Date().toLocaleString('uz-UZ', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      }),
+      dateLabel: '30-Noy',
+      status: 'new',
+      isAnonymous: contactForm.isAnonymous,
+      fullName: contactForm.isAnonymous ? 'Anonim ishtirokchi' : contactForm.fullName.trim(),
+      age: contactForm.age || '25',
+      mahalla: contactForm.mahalla.trim(),
+      phone: contactForm.isAnonymous ? 'Anonim' : contactForm.phone,
+      preferredContactTime: contactForm.preferredContactTime,
+      additionalNotes: contactForm.additionalNotes.trim(),
+      employmentStatus: answers.employmentStatus || 'Ish izlamoqda',
+      unemploymentDuration: answers.unemploymentDuration || 'Band / So‘ralmadi',
+      educationLevel: answers.educationLevel || 'O‘rta maxsus',
+      currentProfession: answers.currentProfession || 'Aniq kasbi yo‘q',
+      experienceYears: answers.experienceYears,
+      skills: answers.skills,
+      digitalLiteracy: answers.digitalLiteracy,
+      interestSectors: answers.interestSectors,
+      desiredWorkType: answers.desiredWorkType || 'To‘liq stavka',
+      expectedSalaryMln: answers.expectedSalaryMln,
+      obstacles: answers.obstacles,
+      learnNewSkill: answers.learnNewSkill || 'Ha, kunduzgi amaliy kursda',
+      entrepreneurshipGoal: answers.entrepreneurshipGoal,
+      supportNeeded: answers.supportNeeded.length > 0 ? answers.supportNeeded : ['Kasbiy yo‘naltirish suhbati'],
+      profileBadge: opportunityProfile.profileBadge,
+      recommendedNextStep: opportunityProfile.recommendedNextStep,
+      adminNote: ''
+    };
+    try {
+      if (integrationMode === 'telegram_direct') {
+        const cleanToken = tgBotTokenInput.trim();
+        const cleanChatId = tgChatIdInput.trim();
+        if (!cleanToken || !cleanChatId) {
+          throw new Error('Telegram API rejimi tanlangan, ammo Bot Token yoki Chat ID kiritilmagan. Yuqoridagi "Telegram API ulash" tugmasini bosib ularni kiriting.');
+        }
+        const tgText = formatTelegramMessageText(newRecord);
+        const inlineKeyboard = {
+          inline_keyboard: [[{
+            text: '📞 Bog‘lanildi',
+            callback_data: `status:${newRecord.id}:contacted`
+          }, {
+            text: '📋 Ko‘rib chiqilmoqda',
+            callback_data: `status:${newRecord.id}:reviewing`
+          }], [{
+            text: '💼 Ish taklif qilindi',
+            callback_data: `status:${newRecord.id}:job_offered`
+          }, {
+            text: '✅ Yakunlandi',
+            callback_data: `status:${newRecord.id}:completed`
+          }], [{
+            text: '📝 Izoh qo‘shish',
+            callback_data: `note:${newRecord.id}`
+          }]]
+        };
+        const tgRes = await fetch(`https://api.telegram.org/bot${cleanToken}/sendMessage`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            chat_id: cleanChatId,
+            text: tgText,
+            reply_markup: inlineKeyboard
+          })
+        });
+        const tgData = await tgRes.json();
+        if (!tgRes.ok || !tgData?.ok) {
+          throw new Error(tgData?.description || 'Telegram Bot API ga yuborishda xatolik: Token yoki Chat ID ni tekshiring.');
+        }
+      } else if (integrationMode === 'production') {
+        const res = await fetch(backendApiUrlInput.trim() || '/api/submissions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            idempotencyKey,
+            ...newRecord,
+            lifeStage: answers.lifeStage,
+            consentGiven: contactForm.consentGiven
+          })
+        });
+        let data = null;
+        try {
+          data = await res.json();
+        } catch {
+          throw new Error('Backend serverdan JSON javob kelmadi. Yoki "Telegram API ulash" oynasidan to‘g‘ridan-to‘g‘ri Telegram Bot Token va Chat ID kiriting, yoki Demo rejimni tanlang.');
+        }
+        if (!res.ok || !data?.ok) {
+          throw new Error(data?.error || 'Backend server xatoligi yuz berdi.');
+        }
+      } else {
+        await new Promise(r => setTimeout(r, 950));
+      }
+      setSubmissions(prev => [newRecord, ...prev]);
+      setSelectedTelegramSubId(newRecord.id);
+      setSubmittedRecord(newRecord);
+      showToast(`Arizangiz (${newRecord.id}) muvaffaqiyatli ro‘yxatga olindi!`);
+    } catch (err) {
+      setSubmitError(err?.message || 'Yuborishda xatolik yuz berdi. Demo rejim orqali sinab ko‘rishingiz mumkin.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // ============================================================================
+  // ADMIN DASHBOARD METRIKALARI, FILTRLARI VA GRAFIKLARI
+  // ============================================================================
+  const filteredSubmissions = useMemo(() => {
+    return submissions.filter(s => {
+      const matchesStatus = statusFilter === 'all' || s.status === statusFilter;
+      const matchesMahalla = mahallaFilter === 'all' || s.mahalla === mahallaFilter;
+      const q = searchQuery.trim().toLowerCase();
+      const matchesSearch = !q || s.id.toLowerCase().includes(q) || s.fullName.toLowerCase().includes(q) || s.currentProfession.toLowerCase().includes(q) || s.mahalla.toLowerCase().includes(q);
+      return matchesStatus && matchesMahalla && matchesSearch;
+    });
+  }, [submissions, statusFilter, mahallaFilter, searchQuery]);
+  const adminKpis = useMemo(() => {
+    return {
+      total: submissions.length,
+      newCount: submissions.filter(s => s.status === 'new').length,
+      jobSeekers: submissions.filter(s => s.employmentStatus.includes('Ish izlamoqda')).length,
+      skillLearners: submissions.filter(s => s.supportNeeded.includes('Kasbiy kurslar') || s.learnNewSkill.startsWith('Ha')).length,
+      entrepreneurs: submissions.filter(s => s.profileBadge === 'Kelajak tadbirkori' || s.desiredWorkType === 'Shaxsiy tadbirkorlik' || s.supportNeeded.includes('Tadbirkorlik va subsidiya maslahati')).length,
+      jobOffered: submissions.filter(s => s.status === 'job_offered').length,
+      completed: submissions.filter(s => s.status === 'completed').length
+    };
+  }, [submissions]);
+
+  // 6 ta Grafik uchun haqiqiy respondentlar kesimidagi ma'lumotlar
+  const chartData = useMemo(() => {
+    // 1. Bandlik holati
+    const empMap = {};
+    // 2. Yosh toifalari
+    const ageBuckets = {
+      '18–24 yosh': 0,
+      '25–30 yosh': 0,
+      '31–40 yosh': 0,
+      '41+ yosh': 0
+    };
+    // 3. Kasbiy qiziqishlar
+    const sectorMap = {};
+    // 4. Asosiy muammolar
+    const obstacleMap = {};
+    // 5. Mahallalar kesimida
+    const mahallaMap = {};
+    // 6. Murojaatlar dinamikasi
+    const dateMap = {};
+    submissions.forEach(s => {
+      empMap[s.employmentStatus] = (empMap[s.employmentStatus] || 0) + 1;
+      const numAge = parseInt(s.age, 10) || 25;
+      if (numAge <= 24) ageBuckets['18–24 yosh'] += 1;else if (numAge <= 30) ageBuckets['25–30 yosh'] += 1;else if (numAge <= 40) ageBuckets['31–40 yosh'] += 1;else ageBuckets['41+ yosh'] += 1;
+      s.interestSectors.forEach(sec => {
+        sectorMap[sec] = (sectorMap[sec] || 0) + 1;
+      });
+      s.obstacles.forEach(obs => {
+        obstacleMap[obs] = (obstacleMap[obs] || 0) + 1;
+      });
+      mahallaMap[s.mahalla] = (mahallaMap[s.mahalla] || 0) + 1;
+      dateMap[s.dateLabel] = (dateMap[s.dateLabel] || 0) + 1;
+    });
+    return {
+      employment: Object.entries(empMap).map(([name, value]) => ({
+        name,
+        value
+      })),
+      ages: Object.entries(ageBuckets).map(([name, count]) => ({
+        name,
+        count
+      })),
+      sectors: Object.entries(sectorMap).map(([name, count]) => ({
+        name,
+        count
+      })),
+      obstacles: Object.entries(obstacleMap).map(([name, count]) => ({
+        name,
+        count
+      })),
+      mahallas: Object.entries(mahallaMap).map(([name, count]) => ({
+        name,
+        count
+      })),
+      dynamics: Object.entries(dateMap).map(([date, count]) => ({
+        date,
+        count
+      }))
+    };
+  }, [submissions]);
+
+  // Ariza holatini yangilash (Kanban yoki Telegram Callback orqali)
+  const handleUpdateSubmissionStatus = (id, nextStatus) => {
+    setSubmissions(prev => prev.map(item => item.id === id ? {
+      ...item,
+      status: nextStatus
+    } : item));
+    showToast(`Ariza (${id}) holati yangilandi!`);
+  };
+
+  // Telegram inline callback_query simulyatori (Administrator ID tekshiruvi bilan)
+  const handleTelegramInlineAction = (submissionId, action) => {
+    if (simulatedTgSender === 'stranger') {
+      setTgActionFeedback('⛔ XAVFSIZLIK RAD ETDI: Begona Telegram ID (ID: 77410023) ADMIN_TELEGRAM_IDS ro‘yxatida yo‘q! Ariza holatini faqat tasdiqlangan administrator o‘zgartira oladi.');
+      return;
+    }
+    if (action === 'add_note') {
+      if (!tgNoteDraft.trim()) {
+        setTgActionFeedback('📝 Izoh qo‘shish uchun pastdagi maydonga matn yozib tugmani bosing.');
+        return;
+      }
+      setSubmissions(prev => prev.map(item => item.id === submissionId ? {
+        ...item,
+        adminNote: tgNoteDraft.trim()
+      } : item));
+      setTgActionFeedback(`✅ callback_query: Admin (ID: 987654321) ${submissionId} arizasiga izoh qo‘shdi.`);
+      setTgNoteDraft('');
+      return;
+    }
+    handleUpdateSubmissionStatus(submissionId, action);
+    setTgActionFeedback(`✅ callback_query: Admin (ID: 987654321) tomonidan ${submissionId} holati "${action}" ga o‘zgartirildi.`);
+  };
+
+  // CSV va Excel (XLS) Eksport funksiyasi
+  const handleExportData = format => {
+    const headers = ['Ariza ID', 'Sana', 'Holati', 'F.I.Sh', 'Yoshi', 'Mahalla', 'Telefon', 'Bandlik holati', 'Ishsizlik muddati', 'Ma’lumoti', 'Kasbi', 'Qiziqqan sohasi', 'Ish formati', 'Kutilayotgan maosh (mln)', 'Yordamga ehtiyoji', 'Shaxsiy profil', 'Admin izohi'];
+    const rows = filteredSubmissions.map(s => [s.id, s.createdAt, s.status, s.fullName, s.age, s.mahalla, s.phone, s.employmentStatus, s.unemploymentDuration, s.educationLevel, s.currentProfession, s.interestSectors.join(' | '), s.desiredWorkType, String(s.expectedSalaryMln), s.supportNeeded.join(' | '), s.profileBadge, s.adminNote]);
+    const sep = format === 'csv' ? ',' : '\t';
+    const content = '\uFEFF' + [headers, ...rows].map(row => row.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(sep)).join('\n');
+    const mime = format === 'csv' ? 'text/csv;charset=utf-8;' : 'application/vnd.ms-excel;charset=utf-8;';
+    const ext = format === 'csv' ? 'csv' : 'xls';
+    const blob = new Blob([content], {
+      type: mime
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `IMKON_Murojaatlar_${new Date().toISOString().slice(0, 10)}.${ext}`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Murojaatlar ro‘yxati ${ext.toUpperCase()} formatida yuklab olindi!`);
+  };
+  const selectedTelegramSubmission = submissions.find(s => s.id === selectedTelegramSubId) || submissions[0];
+  const PIE_COLORS = ['#059669', '#10231E', '#84CC16', '#0D9488', '#3B82F6', '#F59E0B'];
+  return /*#__PURE__*/React.createElement("div", {
+    className: `min-h-screen flex flex-col justify-between transition-colors duration-300 font-sans pb-20 sm:pb-0 ${darkMode ? 'bg-[#0B1714] text-[#F7F8F5]' : 'bg-[#F7F8F5] text-[#10231E]'}`
+  }, !isOnline && /*#__PURE__*/React.createElement("div", {
+    className: "bg-amber-500 text-[#10231E] px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-md"
+  }, /*#__PURE__*/React.createElement(WifiOff, {
+    className: "w-4 h-4 shrink-0"
+  }), /*#__PURE__*/React.createElement("span", null, "Internet aloqasi uzildi. Viktorinani davom ettirishingiz mumkin \u2014 arizani yuborish uchun tarmoqqa ulaning.")), toastMessage && /*#__PURE__*/React.createElement("div", {
+    className: "fixed bottom-20 sm:bottom-6 right-4 z-50 bg-[#10231E] text-white border border-[#D9F99D]/40 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold"
+  }, /*#__PURE__*/React.createElement(CheckCircle2, {
+    className: "w-4 h-4 text-[#D9F99D] shrink-0"
+  }), /*#__PURE__*/React.createElement("span", null, toastMessage)), /*#__PURE__*/React.createElement("header", {
+    className: `sticky top-0 z-30 backdrop-blur-md border-b transition-colors ${darkMode ? 'bg-[#10231E]/90 border-emerald-900/50' : 'bg-white/90 border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "max-w-6xl mx-auto px-4 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-3"
+  }, /*#__PURE__*/React.createElement(ImkonLogo, {
+    darkMode: darkMode
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `hidden sm:flex items-center p-1 rounded-2xl border ${darkMode ? 'bg-[#0B1714] border-emerald-900/60' : 'bg-[#F7F8F5] border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setActiveWorkspace('citizen'),
+    className: `px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${activeWorkspace === 'citizen' ? 'bg-[#059669] text-white shadow-sm' : darkMode ? 'text-slate-300 hover:text-white' : 'text-[#10231E]/70 hover:text-[#10231E]'}`
+  }, /*#__PURE__*/React.createElement(Compass, {
+    className: "w-3.5 h-3.5"
+  }), /*#__PURE__*/React.createElement("span", null, "Imkoniyatlar Viktorinasi")), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setActiveWorkspace('admin'),
+    className: `px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${activeWorkspace === 'admin' ? 'bg-[#10231E] text-[#D9F99D] shadow-sm' : darkMode ? 'text-slate-300 hover:text-white' : 'text-[#10231E]/70 hover:text-[#10231E]'}`
+  }, /*#__PURE__*/React.createElement(LayoutDashboard, {
+    className: "w-3.5 h-3.5"
+  }), /*#__PURE__*/React.createElement("span", null, "Admin CRM"), /*#__PURE__*/React.createElement("span", {
+    className: "px-1.5 py-0.2 rounded-full text-[10px] bg-[#D9F99D] text-[#10231E] font-extrabold"
+  }, submissions.length))), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setActiveModal('qr'),
+    className: `p-2.5 rounded-xl border transition-all ${darkMode ? 'bg-emerald-950/50 border-emerald-800/60 text-[#D9F99D] hover:bg-emerald-900/50' : 'bg-white border-[#10231E]/15 text-[#10231E] hover:bg-[#F7F8F5]'}`,
+    title: "QR kod orqali mobil qurilmadan kirish"
+  }, /*#__PURE__*/React.createElement(QrCode, {
+    className: "w-4 h-4"
+  })), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setActiveModal('architecture'),
+    className: `px-3 py-2 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${darkMode ? 'bg-emerald-950/50 border-emerald-800/60 text-emerald-300' : 'bg-white border-[#10231E]/15 text-[#10231E]'}`,
+    title: "Telegram API ulash va Rejim sozlamalari"
+  }, /*#__PURE__*/React.createElement(Send, {
+    className: "w-3.5 h-3.5 text-[#059669]"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "hidden md:inline"
+  }, integrationMode === 'telegram_direct' ? 'Telegram API: Ulangan' : integrationMode === 'production' ? 'Backend API' : 'Telegram API ulash')), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setDarkMode(prev => !prev),
+    className: `p-2.5 rounded-xl border transition-all ${darkMode ? 'bg-emerald-950/50 border-emerald-800/60 text-[#D9F99D]' : 'bg-white border-[#10231E]/15 text-[#10231E]'}`,
+    title: "Yorug\u2018 / Qorong\u2018u rejim"
+  }, darkMode ? /*#__PURE__*/React.createElement(Sun, {
+    className: "w-4 h-4"
+  }) : /*#__PURE__*/React.createElement(Moon, {
+    className: "w-4 h-4"
+  }))))), activeWorkspace === 'citizen' && /*#__PURE__*/React.createElement("main", {
+    className: "flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:px-6 sm:py-8 space-y-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `p-4 sm:p-5 rounded-3xl border shadow-sm transition-colors ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between gap-2 overflow-x-auto pb-1"
+  }, JOURNEY_STAGES.map((st, idx) => {
+    const isCompleted = currentStageNum > st.id;
+    const isCurrent = currentStageNum === st.id;
+    return /*#__PURE__*/React.createElement(React.Fragment, {
+      key: st.num
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-2.5 shrink-0"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: `w-8 h-8 rounded-xl font-black text-xs flex items-center justify-center transition-all ${isCurrent ? 'bg-[#059669] text-white ring-4 ring-[#D9F99D]/50' : isCompleted ? 'bg-[#10231E] text-[#D9F99D]' : darkMode ? 'bg-emerald-950 text-emerald-500' : 'bg-[#F7F8F5] text-[#10231E]/45'}`
+    }, isCompleted ? /*#__PURE__*/React.createElement(Check, {
+      className: "w-4 h-4 stroke-[3]"
+    }) : st.num), /*#__PURE__*/React.createElement("div", {
+      className: "hidden md:block"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: `text-[11px] font-bold uppercase tracking-wider ${isCurrent ? 'text-[#059669]' : isCompleted ? darkMode ? 'text-emerald-300' : 'text-[#10231E]' : 'text-slate-400'}`
+    }, st.title))), idx < JOURNEY_STAGES.length - 1 && /*#__PURE__*/React.createElement("div", {
+      className: `flex-1 h-1 min-w-[16px] rounded-full transition-colors ${currentStageNum > st.id ? 'bg-[#059669]' : darkMode ? 'bg-emerald-950' : 'bg-[#10231E]/10'}`
+    }));
+  }))), transitionBanner && /*#__PURE__*/React.createElement("div", {
+    className: "p-4 sm:p-5 rounded-3xl bg-[#10231E] text-white border border-[#059669] shadow-lg flex items-center justify-between gap-4 transition-all duration-300"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-3.5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-10 h-10 rounded-2xl bg-[#D9F99D] text-[#10231E] flex items-center justify-center shrink-0"
+  }, /*#__PURE__*/React.createElement(Sparkles, {
+    className: "w-5 h-5"
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "font-bold text-sm sm:text-base text-[#D9F99D]"
+  }, transitionBanner.quote), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-emerald-100/80 mt-0.5"
+  }, transitionBanner.sub))), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setTransitionBanner(null),
+    className: "px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold shrink-0"
+  }, "O\u2018tkazib yuborish")), citizenView === 'quiz' && currentQuestion && /*#__PURE__*/React.createElement("div", {
+    className: "space-y-6"
+  }, safeQuestionIndex === 0 && /*#__PURE__*/React.createElement("div", {
+    className: `relative overflow-hidden rounded-3xl p-6 sm:p-8 border shadow-sm ${darkMode ? 'bg-gradient-to-br from-[#10231E] to-[#0A1915] border-emerald-800/50' : 'bg-gradient-to-br from-[#10231E] to-[#16332B] text-white border-[#10231E]'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#D9F99D]/15 blur-2xl"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3 max-w-xl"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D9F99D]/15 border border-[#D9F99D]/30 text-[#D9F99D] text-xs font-semibold"
+  }, /*#__PURE__*/React.createElement(Sparkles, {
+    className: "w-3.5 h-3.5"
+  }), /*#__PURE__*/React.createElement("span", null, dynamicGreeting)), /*#__PURE__*/React.createElement("h1", {
+    className: "text-2xl sm:text-3xl font-black tracking-tight text-white leading-snug"
+  }, "\u201CBugungi holatingiz qanday bo\u2018lishidan qat\u2019i nazar, ertangi kuningiz uchun yangi imkoniyatlar mavjud.\u201D"), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm sm:text-base text-emerald-100/85 leading-relaxed"
+  }, "Har bir insonda imkoniyat bor. Muhimi, uni kashf etish. Bir necha daqiqada o\u2018zingizga mos kasbiy imkoniyatlarni aniqlang.")), /*#__PURE__*/React.createElement("div", {
+    className: "shrink-0 self-start md:self-center"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center p-3"
+  }, /*#__PURE__*/React.createElement("svg", {
+    viewBox: "0 0 120 120",
+    className: "w-full h-full",
+    fill: "none",
+    xmlns: "http://www.w3.org/2000/svg"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "60",
+    cy: "60",
+    r: "46",
+    stroke: "#059669",
+    strokeWidth: "3",
+    strokeDasharray: "8 8"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M35 78C45 58 56 50 84 38",
+    stroke: "#D9F99D",
+    strokeWidth: "5",
+    strokeLinecap: "round"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "84",
+    cy: "38",
+    r: "8",
+    fill: "#D9F99D"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "35",
+    cy: "78",
+    r: "6",
+    fill: "#059669"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M58 60L70 72L92 48",
+    stroke: "#FFFFFF",
+    strokeWidth: "4",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  })))))), /*#__PURE__*/React.createElement("div", {
+    className: `rounded-3xl p-6 sm:p-8 border shadow-sm transition-all duration-300 ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center justify-between gap-2 mb-4"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#059669]/15 text-[#059669]"
+  }, /*#__PURE__*/React.createElement("span", null, "0", currentQuestion.stageNumber, " \u2014", ' ', JOURNEY_STAGES.find(s => s.id === currentQuestion.stageNumber)?.title)), /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-bold text-slate-400"
+  }, "Qadam ", safeQuestionIndex + 1, " / ", activeQuestions.length)), /*#__PURE__*/React.createElement("h2", {
+    className: `text-xl sm:text-2xl font-black tracking-tight leading-snug ${darkMode ? 'text-white' : 'text-[#10231E]'}`
+  }, currentQuestion.title), /*#__PURE__*/React.createElement("p", {
+    className: `mt-1.5 text-sm sm:text-base leading-relaxed mb-6 ${darkMode ? 'text-emerald-100/70' : 'text-[#10231E]/65'}`
+  }, currentQuestion.subtitle), currentQuestion.uiType === 'hero_cards' && currentQuestion.options && /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+  }, currentQuestion.options.map(opt => {
+    const IconComp = opt.icon || Compass;
+    const isSelected = answers.lifeStage === opt.value;
+    return /*#__PURE__*/React.createElement("button", {
+      key: opt.value,
+      type: "button",
+      onClick: () => handleSetAnswer('lifeStage', opt.value),
+      className: `group text-left p-5 rounded-3xl border-2 transition-all duration-200 flex flex-col justify-between gap-4 ${isSelected ? 'border-[#059669] bg-[#059669]/10 shadow-md scale-[1.01]' : darkMode ? 'border-emerald-900/60 bg-[#0B1714]/60 hover:border-[#059669]/60' : 'border-[#10231E]/10 bg-[#F7F8F5]/70 hover:border-[#059669]/50 hover:bg-white'}`
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center justify-between w-full"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: `w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${isSelected ? 'bg-[#059669] text-white' : darkMode ? 'bg-emerald-950 text-[#D9F99D]' : 'bg-[#10231E] text-[#D9F99D]'}`
+    }, /*#__PURE__*/React.createElement(IconComp, {
+      className: "w-6 h-6"
+    })), opt.tag && /*#__PURE__*/React.createElement("span", {
+      className: `text-[11px] font-bold px-2.5 py-1 rounded-full ${isSelected ? 'bg-[#D9F99D] text-[#10231E]' : darkMode ? 'bg-emerald-950 text-emerald-300' : 'bg-white text-[#10231E]/70 border border-[#10231E]/10'}`
+    }, opt.tag)), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+      className: `font-extrabold text-base sm:text-lg leading-snug ${darkMode ? 'text-white' : 'text-[#10231E]'}`
+    }, opt.label), opt.desc && /*#__PURE__*/React.createElement("p", {
+      className: `text-xs sm:text-sm mt-1 leading-relaxed ${darkMode ? 'text-emerald-100/65' : 'text-[#10231E]/65'}`
+    }, opt.desc)));
+  })), currentQuestion.uiType === 'icon_cards' && currentQuestion.options && /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+  }, currentQuestion.options.map(opt => {
+    const IconComp = opt.icon || Briefcase;
+    const isSelected = answers[currentQuestion.id] === opt.value;
+    return /*#__PURE__*/React.createElement("button", {
+      key: opt.value,
+      type: "button",
+      onClick: () => handleSetAnswer(currentQuestion.id, opt.value),
+      className: `text-left p-4 sm:p-5 rounded-2xl border-2 transition-all duration-200 flex items-start gap-3.5 ${isSelected ? 'border-[#059669] bg-[#059669]/10 shadow-sm' : darkMode ? 'border-emerald-900/50 bg-[#0B1714]/50 hover:border-[#059669]/50' : 'border-[#10231E]/10 bg-[#F7F8F5]/60 hover:border-[#059669]/50 hover:bg-white'}`
+    }, /*#__PURE__*/React.createElement("div", {
+      className: `w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${isSelected ? 'bg-[#059669] text-white' : darkMode ? 'bg-emerald-950 text-[#D9F99D]' : 'bg-white text-[#059669] border border-[#10231E]/10'}`
+    }, /*#__PURE__*/React.createElement(IconComp, {
+      className: "w-5 h-5"
+    })), /*#__PURE__*/React.createElement("div", {
+      className: "flex-1"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "font-bold text-base"
+    }, opt.label), opt.desc && /*#__PURE__*/React.createElement("p", {
+      className: `text-xs mt-0.5 ${darkMode ? 'text-emerald-100/60' : 'text-[#10231E]/60'}`
+    }, opt.desc)));
+  })), currentQuestion.uiType === 'single_choice' && currentQuestion.options && /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3"
+  }, currentQuestion.options.map(opt => {
+    const isSelected = answers[currentQuestion.id] === opt.value;
+    return /*#__PURE__*/React.createElement("button", {
+      key: opt.value,
+      type: "button",
+      onClick: () => handleSetAnswer(currentQuestion.id, opt.value),
+      className: `w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all flex items-center justify-between gap-4 ${isSelected ? 'border-[#059669] bg-[#059669]/10' : darkMode ? 'border-emerald-900/50 bg-[#0B1714]/50 hover:border-[#059669]/50' : 'border-[#10231E]/10 bg-[#F7F8F5]/60 hover:border-[#059669]/50'}`
+    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+      className: "font-bold text-base sm:text-lg"
+    }, opt.label), opt.desc && /*#__PURE__*/React.createElement("div", {
+      className: `text-xs sm:text-sm mt-0.5 ${darkMode ? 'text-emerald-100/65' : 'text-[#10231E]/65'}`
+    }, opt.desc)), /*#__PURE__*/React.createElement("div", {
+      className: `w-7 h-7 rounded-full border-2 flex items-center justify-center shrink-0 ${isSelected ? 'bg-[#059669] border-[#059669] text-white' : 'border-slate-400'}`
+    }, isSelected && /*#__PURE__*/React.createElement(Check, {
+      className: "w-4 h-4 stroke-[3]"
+    })));
+  })), currentQuestion.uiType === 'slider' && currentQuestion.sliderConfig && /*#__PURE__*/React.createElement("div", {
+    className: `p-6 rounded-3xl border ${darkMode ? 'bg-[#0B1714] border-emerald-900/60' : 'bg-[#F7F8F5] border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-baseline justify-between mb-4"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-bold uppercase tracking-wider text-[#059669]"
+  }, "Tanlangan ko\u2018rsatkich:"), /*#__PURE__*/React.createElement("div", {
+    className: "text-3xl sm:text-4xl font-black text-[#059669]"
+  }, String(answers[currentQuestion.id]), ' ', /*#__PURE__*/React.createElement("span", {
+    className: "text-sm font-bold text-slate-500"
+  }, currentQuestion.sliderConfig.unit))), /*#__PURE__*/React.createElement("input", {
+    type: "range",
+    min: currentQuestion.sliderConfig.min,
+    max: currentQuestion.sliderConfig.max,
+    step: currentQuestion.sliderConfig.step,
+    value: Number(answers[currentQuestion.id]),
+    onChange: e => handleSetAnswer(currentQuestion.id, Number(e.target.value)),
+    className: "w-full h-3 bg-emerald-950/20 rounded-lg appearance-none cursor-pointer accent-[#059669]"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "mt-4 flex flex-wrap items-center justify-between gap-2"
+  }, currentQuestion.sliderConfig.marks.map(m => /*#__PURE__*/React.createElement("button", {
+    key: m.value,
+    type: "button",
+    onClick: () => handleSetAnswer(currentQuestion.id, m.value),
+    className: `px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${Number(answers[currentQuestion.id]) === m.value ? 'bg-[#059669] text-white border-[#059669]' : darkMode ? 'bg-[#10231E] border-emerald-800 text-emerald-200' : 'bg-white border-[#10231E]/15 text-[#10231E]'}`
+  }, m.label)))), currentQuestion.uiType === 'skill_chips' && currentQuestion.options && /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-2.5"
+  }, currentQuestion.options.map(opt => {
+    const selected = answers.skills.includes(opt.value);
+    return /*#__PURE__*/React.createElement("button", {
+      key: opt.value,
+      type: "button",
+      onClick: () => handleToggleArrayAnswer('skills', opt.value),
+      className: `px-4 py-3 rounded-2xl border-2 text-sm font-bold transition-all flex items-center gap-2 ${selected ? 'border-[#059669] bg-[#10231E] text-[#D9F99D] shadow-sm' : darkMode ? 'border-emerald-900/60 bg-[#0B1714] text-emerald-100 hover:border-[#059669]' : 'border-[#10231E]/15 bg-[#F7F8F5] text-[#10231E] hover:bg-white'}`
+    }, /*#__PURE__*/React.createElement("span", null, opt.label), opt.tag && /*#__PURE__*/React.createElement("span", {
+      className: "text-[10px] px-2 py-0.5 rounded-full bg-[#059669]/20 text-[#059669]"
+    }, opt.tag), selected && /*#__PURE__*/React.createElement(Check, {
+      className: "w-4 h-4 text-[#D9F99D]"
+    }));
+  })), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs font-semibold text-[#059669]"
+  }, "Tanlangan ko\u2018nikmalar: ", answers.skills.length, " ta")), currentQuestion.uiType === 'visual_categories' && currentQuestion.options && /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-3"
+  }, currentQuestion.options.map(opt => {
+    const IconComp = opt.icon || Compass;
+    const selected = answers.interestSectors.includes(opt.value);
+    return /*#__PURE__*/React.createElement("button", {
+      key: opt.value,
+      type: "button",
+      onClick: () => handleToggleArrayAnswer('interestSectors', opt.value),
+      className: `text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${selected ? 'border-[#059669] bg-[#059669]/15' : darkMode ? 'border-emerald-900/50 bg-[#0B1714]/50 hover:border-[#059669]/50' : 'border-[#10231E]/10 bg-[#F7F8F5]/60 hover:bg-white'}`
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-3"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: `w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${selected ? 'bg-[#059669] text-white' : darkMode ? 'bg-emerald-950 text-[#D9F99D]' : 'bg-[#10231E] text-[#D9F99D]'}`
+    }, /*#__PURE__*/React.createElement(IconComp, {
+      className: "w-5 h-5"
+    })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+      className: "font-bold text-sm sm:text-base"
+    }, opt.label), opt.desc && /*#__PURE__*/React.createElement("div", {
+      className: "text-xs opacity-70"
+    }, opt.desc))), /*#__PURE__*/React.createElement("div", {
+      className: `w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 ${selected ? 'bg-[#059669] border-[#059669] text-white' : 'border-slate-400'}`
+    }, selected && /*#__PURE__*/React.createElement(Check, {
+      className: "w-3.5 h-3.5 stroke-[3]"
+    })));
+  })), currentQuestion.uiType === 'multi_choice' && currentQuestion.options && /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-3"
+  }, currentQuestion.options.map(opt => {
+    const arr = answers[currentQuestion.id] || [];
+    const selected = arr.includes(opt.value);
+    return /*#__PURE__*/React.createElement("button", {
+      key: opt.value,
+      type: "button",
+      onClick: () => handleToggleArrayAnswer(currentQuestion.id, opt.value),
+      className: `text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${selected ? 'border-[#059669] bg-[#059669]/15' : darkMode ? 'border-emerald-900/50 bg-[#0B1714]/50 hover:border-[#059669]/50' : 'border-[#10231E]/10 bg-[#F7F8F5]/60 hover:bg-white'}`
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "font-bold text-sm sm:text-base"
+    }, opt.label), /*#__PURE__*/React.createElement("div", {
+      className: `w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 ${selected ? 'bg-[#059669] border-[#059669] text-white' : 'border-slate-400'}`
+    }, selected && /*#__PURE__*/React.createElement(Check, {
+      className: "w-3.5 h-3.5 stroke-[3]"
+    })));
+  })), currentQuestion.uiType === 'short_text_with_chips' && /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: String(answers[currentQuestion.id] || ''),
+    onChange: e => handleSetAnswer(currentQuestion.id, e.target.value),
+    onKeyDown: e => e.key === 'Enter' && handleNextQuestion(),
+    placeholder: currentQuestion.placeholder,
+    className: `w-full px-5 py-4 rounded-2xl border-2 text-base font-semibold outline-none transition-all ${darkMode ? 'bg-[#0B1714] border-emerald-900 focus:border-[#059669] text-white' : 'bg-[#F7F8F5] border-[#10231E]/15 focus:border-[#059669] focus:bg-white text-[#10231E]'}`
+  }), currentQuestion.options && /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-2"
+  }, currentQuestion.options.map(chip => {
+    const active = answers[currentQuestion.id] === chip.value;
+    return /*#__PURE__*/React.createElement("button", {
+      key: chip.value,
+      type: "button",
+      onClick: () => handleSetAnswer(currentQuestion.id, chip.value),
+      className: `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all ${active ? 'bg-[#10231E] text-[#D9F99D] border-[#10231E]' : darkMode ? 'bg-[#0B1714] border-emerald-900 text-emerald-200 hover:border-[#059669]' : 'bg-[#F7F8F5] border-[#10231E]/15 text-[#10231E] hover:bg-white'}`
+    }, chip.label);
+  }))), validationMsg && /*#__PURE__*/React.createElement("div", {
+    className: "mt-4 p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-bold flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement(AlertCircle, {
+    className: "w-4 h-4 shrink-0"
+  }), /*#__PURE__*/React.createElement("span", null, validationMsg)), /*#__PURE__*/React.createElement("div", {
+    className: "mt-8 pt-5 border-t border-slate-500/15 flex items-center justify-between gap-3"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: handlePrevQuestion,
+    disabled: safeQuestionIndex === 0,
+    className: `inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl font-bold text-sm transition-all ${safeQuestionIndex === 0 ? 'opacity-40 cursor-not-allowed bg-slate-500/10' : darkMode ? 'bg-emerald-950 hover:bg-emerald-900 text-emerald-200' : 'bg-[#F7F8F5] hover:bg-slate-200 text-[#10231E]'}`
+  }, /*#__PURE__*/React.createElement(ChevronLeft, {
+    className: "w-4 h-4"
+  }), /*#__PURE__*/React.createElement("span", null, "Orqaga")), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: handleNextQuestion,
+    className: "inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base bg-[#059669] hover:bg-[#047857] text-white shadow-lg shadow-[#059669]/25 transition-all"
+  }, /*#__PURE__*/React.createElement("span", null, safeQuestionIndex === activeQuestions.length - 1 ? 'Imkoniyatlar xaritasini ochish' : 'Davom etish'), /*#__PURE__*/React.createElement(ChevronRight, {
+    className: "w-5 h-5"
+  }))))), citizenView === 'results' && /*#__PURE__*/React.createElement("div", {
+    className: "space-y-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `rounded-3xl p-6 sm:p-8 border shadow-sm ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center justify-between gap-4"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#D9F99D] text-[#10231E]"
+  }, /*#__PURE__*/React.createElement(Sparkles, {
+    className: "w-3.5 h-3.5"
+  }), "05 \u2014 Shaxsiy diagnostika yakuni"), /*#__PURE__*/React.createElement("h1", {
+    className: "text-2xl sm:text-3xl font-black tracking-tight mt-2"
+  }, "Sizning imkoniyatlar xaritangiz")), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center gap-2"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => {
+      setCitizenView('quiz');
+      setQuestionIndex(0);
+    },
+    className: `inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border transition-all ${darkMode ? 'bg-emerald-950 border-emerald-800 text-emerald-200' : 'bg-[#F7F8F5] border-[#10231E]/15 text-[#10231E]'}`
+  }, /*#__PURE__*/React.createElement(Edit3, {
+    className: "w-3.5 h-3.5"
+  }), "Javoblarni tahrirlash"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: handleDownloadOpportunityCardImage,
+    className: "inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#10231E] text-[#D9F99D] hover:opacity-95 transition-all"
+  }, /*#__PURE__*/React.createElement(Download, {
+    className: "w-3.5 h-3.5"
+  }), "Rasm sifatida saqlash"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: handleShareLink,
+    className: "inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#059669] text-white hover:bg-[#047857] transition-all"
+  }, /*#__PURE__*/React.createElement(Share2, {
+    className: "w-3.5 h-3.5"
+  }), "Ulashish"))), /*#__PURE__*/React.createElement("div", {
+    className: "mt-6 grid grid-cols-1 md:grid-cols-3 gap-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "md:col-span-2 p-6 rounded-3xl bg-gradient-to-br from-[#10231E] to-[#17362E] text-white flex flex-col justify-between gap-4 border border-[#059669]/40"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-extrabold uppercase tracking-wider text-[#D9F99D]"
+  }, "Shaxsiy kasbiy profil"), /*#__PURE__*/React.createElement("span", {
+    className: "px-3 py-1 rounded-full bg-[#059669] text-white text-xs font-bold"
+  }, "Tavsiyaviy yo\u2018nalish")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "text-2xl sm:text-3xl font-black text-[#D9F99D]"
+  }, opportunityProfile.profileBadge), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm sm:text-base font-bold text-white mt-1"
+  }, opportunityProfile.profileHeadline), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs sm:text-sm text-emerald-100/80 mt-2 leading-relaxed"
+  }, opportunityProfile.profileSummary)), /*#__PURE__*/React.createElement("div", {
+    className: "pt-3 border-t border-white/10 flex items-center justify-between text-xs text-emerald-200"
+  }, /*#__PURE__*/React.createElement("span", null, "Tanlangan ish formati: ", answers.desiredWorkType || 'To‘liq stavka'), /*#__PURE__*/React.createElement("span", null, "Maqsad: ", answers.expectedSalaryMln, " mln so\u2018m"))), /*#__PURE__*/React.createElement("div", {
+    className: `p-5 rounded-3xl border flex flex-col justify-between ${darkMode ? 'bg-[#0B1714] border-emerald-900/60' : 'bg-[#F7F8F5] border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-extrabold uppercase tracking-wider text-[#059669]"
+  }, "Mavjud ko\u2018nikmalar"), /*#__PURE__*/React.createElement("div", {
+    className: "font-extrabold text-base mt-1"
+  }, answers.currentProfession || 'Boshlang‘ich mutaxassis', " (", answers.experienceYears, " yil tajriba)"), /*#__PURE__*/React.createElement("div", {
+    className: "mt-3 flex flex-wrap gap-1.5"
+  }, (answers.skills.length > 0 ? answers.skills : ['Mas’uliyatlilik', 'O‘rganishga tayyorlik']).map(sk => /*#__PURE__*/React.createElement("span", {
+    key: sk,
+    className: "px-2.5 py-1 rounded-xl text-xs font-bold bg-[#059669]/15 text-[#059669]"
+  }, sk)))), /*#__PURE__*/React.createElement("div", {
+    className: "mt-4 pt-3 border-t border-slate-500/15 text-xs font-semibold"
+  }, "Raqamli savodxonlik darajasi: ", answers.digitalLiteracy, " / 5")), /*#__PURE__*/React.createElement("div", {
+    className: `p-5 rounded-3xl border ${darkMode ? 'bg-[#0B1714] border-emerald-900/60' : 'bg-[#F7F8F5] border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-extrabold uppercase tracking-wider text-[#059669]"
+  }, "Qiziqish yo\u2018nalishlari"), /*#__PURE__*/React.createElement("div", {
+    className: "mt-2.5 flex flex-wrap gap-1.5"
+  }, (answers.interestSectors.length > 0 ? answers.interestSectors : ['Zamonaviy kasblar']).map(sec => /*#__PURE__*/React.createElement("span", {
+    key: sec,
+    className: "px-3 py-1.5 rounded-xl text-xs font-bold bg-[#10231E] text-[#D9F99D]"
+  }, sec)))), /*#__PURE__*/React.createElement("div", {
+    className: `p-5 rounded-3xl border ${darkMode ? 'bg-[#0B1714] border-emerald-900/60' : 'bg-[#F7F8F5] border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-extrabold uppercase tracking-wider text-[#059669]"
+  }, "Ehtiyojlar tahlili"), /*#__PURE__*/React.createElement("ul", {
+    className: "mt-2 space-y-1.5 text-xs sm:text-sm font-semibold"
+  }, (answers.supportNeeded.length > 0 ? answers.supportNeeded : ['Kasbiy yo‘naltirish suhbati']).map(sup => /*#__PURE__*/React.createElement("li", {
+    key: sup,
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement(CheckCircle2, {
+    className: "w-4 h-4 text-[#059669] shrink-0"
+  }), /*#__PURE__*/React.createElement("span", null, sup))))), /*#__PURE__*/React.createElement("div", {
+    className: `p-5 rounded-3xl border ${darkMode ? 'bg-emerald-950/40 border-[#059669]/50' : 'bg-[#D9F99D]/35 border-[#059669]/30'}`
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-extrabold uppercase tracking-wider text-[#059669]"
+  }, "Tavsiya etilgan keyingi qadam"), /*#__PURE__*/React.createElement("p", {
+    className: "mt-2 text-xs sm:text-sm font-bold leading-relaxed"
+  }, opportunityProfile.recommendedNextStep)))), /*#__PURE__*/React.createElement("div", {
+    className: `rounded-3xl p-6 sm:p-8 border shadow-sm ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "mb-6"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-extrabold uppercase tracking-wider text-[#059669]"
+  }, "Shaxsiy Harakatlar Rejasi"), /*#__PURE__*/React.createElement("h2", {
+    className: "text-xl sm:text-2xl font-black mt-1"
+  }, "Siz uchun 5 qadamli individual yo\u2018l xaritasi"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs sm:text-sm opacity-70 mt-1"
+  }, "Eslatma: Ushbu yo\u2018l xaritasi kasbiy rivojlanish tavsiyasi hisoblanadi va tasdiqlanmagan vakansiya yoki grantlarni va\u2019da qilmaydi.")), /*#__PURE__*/React.createElement("div", {
+    className: "relative pl-6 sm:pl-8 border-l-2 border-[#059669]/40 space-y-6"
+  }, opportunityProfile.roadmapSteps.map(step => {
+    const StepIcon = step.icon;
+    return /*#__PURE__*/React.createElement("div", {
+      key: step.num,
+      className: "relative group"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "absolute -left-[37px] sm:-left-[45px] top-0 w-8 h-8 rounded-xl bg-[#10231E] text-[#D9F99D] border-2 border-[#059669] flex items-center justify-center font-black text-xs shadow-sm"
+    }, step.num), /*#__PURE__*/React.createElement("div", {
+      className: `p-4 sm:p-5 rounded-2xl border transition-all ${darkMode ? 'bg-[#0B1714] border-emerald-900/50' : 'bg-[#F7F8F5] border-[#10231E]/10'}`
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-2.5"
+    }, /*#__PURE__*/React.createElement(StepIcon, {
+      className: "w-5 h-5 text-[#059669] shrink-0"
+    }), /*#__PURE__*/React.createElement("h3", {
+      className: "font-extrabold text-base sm:text-lg"
+    }, step.title)), /*#__PURE__*/React.createElement("p", {
+      className: "text-xs sm:text-sm opacity-75 mt-1.5 leading-relaxed"
+    }, step.desc)));
+  }))), !submittedRecord ? /*#__PURE__*/React.createElement("div", {
+    className: `rounded-3xl p-6 sm:p-8 border-2 shadow-md transition-all ${darkMode ? 'bg-[#10231E] border-[#059669]' : 'bg-white border-[#059669]'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-500/15"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-extrabold uppercase tracking-wider text-[#059669]"
+  }, "Amaliy ko\u2018mak va bog\u2018lanish"), /*#__PURE__*/React.createElement("h2", {
+    className: "text-xl sm:text-2xl font-black mt-1"
+  }, "\u201CSizga mos imkoniyatlar bo\u2018yicha bog\u2018lanishimizni xohlaysizmi?\u201D"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs sm:text-sm opacity-75 mt-1"
+  }, "Shaxsiy ma\u2019lumotlaringizni qoldirmasdan ham yuqoridagi tavsiyalardan foydalanishingiz mumkin. Agar mahalla mas\u2019uli siz bilan bog\u2018lanib amaliy yordam berishini xohlasangiz, so\u2018rov qoldiring.")), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2 shrink-0"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setContactForm(prev => ({
+      ...prev,
+      wantsContact: !prev.wantsContact
+    })),
+    className: `px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm transition-all ${contactForm.wantsContact ? 'bg-[#10231E] text-[#D9F99D]' : 'bg-[#059669] text-white shadow-md'}`
+  }, contactForm.wantsContact ? 'Shakl ochilgan ✓' : 'Ha, bog‘lanishni xohlayman'))), contactForm.wantsContact && /*#__PURE__*/React.createElement("div", {
+    className: "mt-6 space-y-5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-[#059669]/10 border border-[#059669]/30"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-xs sm:text-sm"
+  }, /*#__PURE__*/React.createElement("strong", {
+    className: "font-bold"
+  }, "Anonim murojaat rejimi:"), " Ism va telefon raqamingizni ko\u2018rsatmasdan faqat mahallangiz va ehtiyojlaringizni yuborishingiz mumkin."), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setContactForm(prev => ({
+      ...prev,
+      isAnonymous: !prev.isAnonymous
+    })),
+    className: `px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 ${contactForm.isAnonymous ? 'bg-[#10231E] text-[#D9F99D]' : 'bg-white text-[#10231E] border border-[#10231E]/20'}`
+  }, contactForm.isAnonymous ? /*#__PURE__*/React.createElement(EyeOff, {
+    className: "w-4 h-4"
+  }) : /*#__PURE__*/React.createElement(Eye, {
+    className: "w-4 h-4"
+  }), /*#__PURE__*/React.createElement("span", null, contactForm.isAnonymous ? 'Anonim rejim yoqilgan' : 'Anonim yuborish'))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-4"
+  }, !contactForm.isAnonymous && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase tracking-wider mb-1.5"
+  }, "Ism va familiya *"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: contactForm.fullName,
+    onChange: e => setContactForm(p => ({
+      ...p,
+      fullName: e.target.value
+    })),
+    placeholder: "Masalan: Ali Valiyev",
+    className: `w-full px-4 py-3.5 rounded-2xl border-2 text-sm font-semibold outline-none ${darkMode ? 'bg-[#0B1714] border-emerald-900 focus:border-[#059669]' : 'bg-[#F7F8F5] border-[#10231E]/15 focus:border-[#059669]'}`
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase tracking-wider mb-1.5"
+  }, "Yosh yoki yosh toifasi"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: contactForm.age,
+    onChange: e => setContactForm(p => ({
+      ...p,
+      age: e.target.value
+    })),
+    placeholder: "Masalan: 24",
+    className: `w-full px-4 py-3.5 rounded-2xl border-2 text-sm font-semibold outline-none ${darkMode ? 'bg-[#0B1714] border-emerald-900 focus:border-[#059669]' : 'bg-[#F7F8F5] border-[#10231E]/15 focus:border-[#059669]'}`
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase tracking-wider mb-1.5"
+  }, "Mahalla nomi *"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: contactForm.mahalla,
+    onChange: e => setContactForm(p => ({
+      ...p,
+      mahalla: e.target.value
+    })),
+    placeholder: "Masalan: Namuna MFY",
+    className: `w-full px-4 py-3.5 rounded-2xl border-2 text-sm font-semibold outline-none ${darkMode ? 'bg-[#0B1714] border-emerald-900 focus:border-[#059669]' : 'bg-[#F7F8F5] border-[#10231E]/15 focus:border-[#059669]'}`
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-1.5 mt-2"
+  }, ['Namuna MFY', 'Navbahor MFY', 'Bog‘ishamol MFY', 'Mustaqillik MFY'].map(m => /*#__PURE__*/React.createElement("button", {
+    key: m,
+    type: "button",
+    onClick: () => setContactForm(p => ({
+      ...p,
+      mahalla: m
+    })),
+    className: "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#059669]/15 text-[#059669]"
+  }, m)))), !contactForm.isAnonymous && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase tracking-wider mb-1.5"
+  }, "Telefon raqami (+998 maska) *"), /*#__PURE__*/React.createElement("input", {
+    type: "tel",
+    value: contactForm.phone,
+    onChange: e => setContactForm(p => ({
+      ...p,
+      phone: formatUzbekPhone(e.target.value)
+    })),
+    placeholder: "+998 90 123 45 67",
+    className: `w-full px-4 py-3.5 rounded-2xl border-2 text-sm font-bold tracking-wide outline-none ${darkMode ? 'bg-[#0B1714] border-emerald-900 focus:border-[#059669]' : 'bg-[#F7F8F5] border-[#10231E]/15 focus:border-[#059669]'}`
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase tracking-wider mb-1.5"
+  }, "Bog\u2018lanish uchun qulay vaqt"), /*#__PURE__*/React.createElement("select", {
+    value: contactForm.preferredContactTime,
+    onChange: e => setContactForm(p => ({
+      ...p,
+      preferredContactTime: e.target.value
+    })),
+    className: `w-full px-4 py-3.5 rounded-2xl border-2 text-sm font-semibold outline-none ${darkMode ? 'bg-[#0B1714] border-emerald-900 focus:border-[#059669]' : 'bg-[#F7F8F5] border-[#10231E]/15 focus:border-[#059669]'}`
+  }, /*#__PURE__*/React.createElement("option", {
+    value: "09:00 \u2013 13:00"
+  }, "Ertalab (09:00 \u2013 13:00)"), /*#__PURE__*/React.createElement("option", {
+    value: "14:00 \u2013 18:00"
+  }, "Tushdan so\u2018ng (14:00 \u2013 18:00)"), /*#__PURE__*/React.createElement("option", {
+    value: "18:00 \u2013 20:00"
+  }, "Kechki vaqt (18:00 \u2013 20:00)"), /*#__PURE__*/React.createElement("option", {
+    value: "Istalgan vaqtda"
+  }, "Istalgan vaqtda"))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase tracking-wider mb-1.5"
+  }, "Qo\u2018shimcha izoh (ixtiyoriy)"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: contactForm.additionalNotes,
+    onChange: e => setContactForm(p => ({
+      ...p,
+      additionalNotes: e.target.value
+    })),
+    placeholder: "Savol yoki taklifingiz bo\u2018lsa yozing...",
+    className: `w-full px-4 py-3.5 rounded-2xl border-2 text-sm font-semibold outline-none ${darkMode ? 'bg-[#0B1714] border-emerald-900 focus:border-[#059669]' : 'bg-[#F7F8F5] border-[#10231E]/15 focus:border-[#059669]'}`
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: `p-4 rounded-2xl border space-y-3 ${darkMode ? 'bg-[#0B1714] border-emerald-900' : 'bg-[#F7F8F5] border-[#10231E]/15'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-start gap-2.5 text-xs leading-relaxed opacity-85"
+  }, /*#__PURE__*/React.createElement(Lock, {
+    className: "w-4 h-4 text-[#059669] shrink-0 mt-0.5"
+  }), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("strong", null, "Maxfiylik eslatmasi:"), " Ma\u2019lumotlaringiz qurilmaning LocalStorage xotirasida saqlanmaydi. Ular faqat mahalla bandlik mas\u2019uli va hokim yordamchisining himoyalangan Telegram botiga hamda yopiq Admin CRM paneliga sizga kasbiy ko\u2018mak berish maqsadida yuboriladi.")), /*#__PURE__*/React.createElement("label", {
+    className: "flex items-start gap-3 cursor-pointer select-none pt-1"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: contactForm.consentGiven,
+    onChange: e => {
+      setContactForm(p => ({
+        ...p,
+        consentGiven: e.target.checked
+      }));
+      setSubmitError('');
+    },
+    className: "mt-0.5 w-5 h-5 accent-[#059669] rounded cursor-pointer shrink-0"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "text-xs sm:text-sm font-bold"
+  }, "Ma\u2019lumotlarim kasbiy yo\u2018naltirish va bandlikka ko\u2018maklashish maqsadida mahalla administratoriga yuborilishiga rozilik bildiraman."))), submitError && /*#__PURE__*/React.createElement("div", {
+    className: "p-4 rounded-2xl bg-red-500/15 border border-red-500/30 text-red-600 dark:text-red-300 text-xs sm:text-sm font-bold flex items-start gap-2.5"
+  }, /*#__PURE__*/React.createElement(AlertCircle, {
+    className: "w-5 h-5 shrink-0"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "flex-1"
+  }, /*#__PURE__*/React.createElement("p", null, submitError), integrationMode === 'production' && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => {
+      setIntegrationMode('demo');
+      setSubmitError('');
+    },
+    className: "mt-2 px-3 py-1.5 rounded-lg bg-[#10231E] text-[#D9F99D] text-xs font-bold"
+  }, "Demo rejimga o\u2018tib yuborishni sinash \u2192"))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center justify-between gap-3"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setActiveModal('architecture'),
+    className: `px-4 py-3 rounded-2xl text-xs font-bold border flex items-center gap-2 ${integrationMode === 'telegram_direct' ? 'border-[#059669] bg-[#059669]/15 text-[#059669]' : darkMode ? 'border-emerald-800 bg-[#0B1714] text-emerald-200' : 'border-[#10231E]/20 bg-[#F7F8F5] text-[#10231E]'}`
+  }, /*#__PURE__*/React.createElement(Send, {
+    className: "w-3.5 h-3.5 text-[#059669]"
+  }), /*#__PURE__*/React.createElement("span", null, integrationMode === 'telegram_direct' ? 'Telegram Bot API ulangan ✓ (Sozlamalar)' : 'Telegram Bot API ulash (Token / Chat ID)')), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: handleApplicationSubmit,
+    disabled: isSubmitting,
+    className: "inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl font-black text-sm sm:text-base bg-[#059669] hover:bg-[#047857] text-white shadow-lg shadow-[#059669]/25 transition-all"
+  }, isSubmitting ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(RefreshCw, {
+    className: "w-5 h-5 animate-spin"
+  }), /*#__PURE__*/React.createElement("span", null, "Yuborilmoqda...")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Send, {
+    className: "w-5 h-5"
+  }), /*#__PURE__*/React.createElement("span", null, "Murojaatni yuborish")))))) :
+  /*#__PURE__*/
+  /* MAXSUS MUVAFFAQIYAT ANIMATSIYASI VA NOYOB ARIZA IDENTIFIKATORI */
+  React.createElement("div", {
+    className: "rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#10231E] to-[#14332A] text-white border-2 border-[#059669] shadow-xl space-y-5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center justify-between gap-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-16 h-16 rounded-3xl bg-[#D9F99D] text-[#10231E] flex items-center justify-center shadow-lg"
+  }, /*#__PURE__*/React.createElement(CheckCircle2, {
+    className: "w-9 h-9 stroke-[2.5]"
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-extrabold uppercase tracking-wider text-[#D9F99D]"
+  }, "Murojaat muvaffaqiyatli qabul qilindi"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-2xl font-black mt-0.5"
+  }, "Ariza raqamingiz: ", /*#__PURE__*/React.createElement("span", {
+    className: "text-[#D9F99D]"
+  }, submittedRecord.id)), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs sm:text-sm text-emerald-100/80"
+  }, "Arizangiz administratorning Telegram botiga va CRM Kanban doskasiga qo\u2018shildi."))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-2"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => {
+      setActiveWorkspace('admin');
+      setIsAdminAuthenticated(true);
+      setAdminTab('telegram_live');
+    },
+    className: "px-4 py-2.5 rounded-xl bg-[#D9F99D] text-[#10231E] font-extrabold text-xs flex items-center gap-1.5"
+  }, /*#__PURE__*/React.createElement(Terminal, {
+    className: "w-4 h-4"
+  }), "Telegram Botda ko\u2018rish"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => {
+      setActiveWorkspace('admin');
+      setIsAdminAuthenticated(true);
+      setAdminTab('kanban');
+    },
+    className: "px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center gap-1.5"
+  }, /*#__PURE__*/React.createElement(LayoutDashboard, {
+    className: "w-4 h-4"
+  }), "Admin CRM Kanban\u2019da ko\u2018rish"))), /*#__PURE__*/React.createElement("pre", {
+    className: "p-4 rounded-2xl bg-black/35 border border-emerald-800/60 text-xs font-mono text-emerald-200 whitespace-pre-wrap leading-relaxed"
+  }, formatTelegramMessageText(submittedRecord))))), activeWorkspace === 'admin' && /*#__PURE__*/React.createElement("main", {
+    className: "flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:px-6 sm:py-8 space-y-6"
+  }, !isAdminAuthenticated ?
+  /*#__PURE__*/
+  /* ADMIN AUTHENTICATION & RBAC KIRISH EKRANI */
+  React.createElement("div", {
+    className: `max-w-md mx-auto rounded-3xl p-6 sm:p-8 border shadow-lg ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-12 h-12 rounded-2xl bg-[#10231E] text-[#D9F99D] flex items-center justify-center mb-4"
+  }, /*#__PURE__*/React.createElement(Lock, {
+    className: "w-6 h-6"
+  })), /*#__PURE__*/React.createElement("h1", {
+    className: "text-xl sm:text-2xl font-black"
+  }, "IMKON \u2014 Himoyalangan Admin CRM"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs sm:text-sm opacity-70 mt-1"
+  }, "Role-Based Access Control (RBAC) orqali himoyalangan mahalla bandlik monitoringi va murojaatlar paneli."), /*#__PURE__*/React.createElement("div", {
+    className: "mt-5 space-y-4"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase tracking-wider mb-1"
+  }, "Administrator roli (RBAC):"), /*#__PURE__*/React.createElement("select", {
+    value: adminRole,
+    onChange: e => setAdminRole(e.target.value),
+    className: `w-full px-4 py-3 rounded-xl border text-sm font-bold ${darkMode ? 'bg-[#0B1714] border-emerald-900' : 'bg-[#F7F8F5] border-[#10231E]/15'}`
+  }, /*#__PURE__*/React.createElement("option", {
+    value: "super_admin"
+  }, "Super Admin (Barcha mahallalar + Eksport)"), /*#__PURE__*/React.createElement("option", {
+    value: "mahalla_inspektori"
+  }, "Mahalla Bandlik Mas\u2019uli (Kanban + Status)"))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase tracking-wider mb-1"
+  }, "Maxfiy kirish kaliti (Demo parol: imkon2026)"), /*#__PURE__*/React.createElement("input", {
+    type: "password",
+    value: adminPassInput,
+    onChange: e => {
+      setAdminPassInput(e.target.value);
+      setAdminAuthError('');
+    },
+    placeholder: "Parolni kiriting...",
+    className: `w-full px-4 py-3 rounded-xl border text-sm font-bold ${darkMode ? 'bg-[#0B1714] border-emerald-900' : 'bg-[#F7F8F5] border-[#10231E]/15'}`
+  })), adminAuthError && /*#__PURE__*/React.createElement("p", {
+    className: "text-xs font-bold text-red-500"
+  }, adminAuthError), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col sm:flex-row gap-2 pt-2"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => {
+      if (adminPassInput === 'imkon2026' || adminPassInput === 'admin') {
+        setIsAdminAuthenticated(true);
+      } else {
+        setAdminAuthError('Parol noto‘g‘ri. Demo kalit: imkon2026');
+      }
+    },
+    className: "flex-1 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-extrabold text-sm"
+  }, "Tizimga kirish"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setIsAdminAuthenticated(true),
+    className: "px-4 py-3 rounded-xl bg-[#10231E] text-[#D9F99D] font-bold text-xs"
+  }, "Demo Admin sifatida tez kirish \u2192")))) :
+  /*#__PURE__*/
+  /* TASDIQLANGAN ADMIN CRM DASHBOARD */
+  React.createElement("div", {
+    className: "space-y-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `p-5 rounded-3xl border flex flex-wrap items-center justify-between gap-4 ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#D9F99D] text-[#10231E]"
+  }, "RBAC: ", adminRole === 'super_admin' ? 'Super Admin' : 'Mahalla Mas’uli'), /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-bold text-[#059669]"
+  }, "\u2022 ", integrationMode === 'demo' ? 'Demo namuna ma’lumotlari' : 'Production DB')), /*#__PURE__*/React.createElement("h1", {
+    className: "text-xl sm:text-2xl font-black mt-1"
+  }, "IMKON \u2014 Respondentlar Murojaatlari va Analitika Boshqaruvi"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs opacity-70"
+  }, "Izoh: Ushbu panel faqat platformada so\u2018rovnoma to\u2018ldirgan respondentlar ma\u2019lumotlarini aks ettiradi (butun mahallaning rasmiy davlat statistikasi emas).")), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center gap-2"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => handleExportData('csv'),
+    className: "inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#059669] text-white text-xs font-bold"
+  }, /*#__PURE__*/React.createElement(Download, {
+    className: "w-3.5 h-3.5"
+  }), "CSV Eksport"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => handleExportData('excel'),
+    className: "inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#10231E] text-[#D9F99D] text-xs font-bold"
+  }, /*#__PURE__*/React.createElement(FileSpreadsheet, {
+    className: "w-3.5 h-3.5"
+  }), "Excel (.xls) Eksport"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setIsAdminAuthenticated(false),
+    className: "p-2.5 rounded-xl border border-slate-400/30 text-xs font-bold",
+    title: "Chiqish"
+  }, /*#__PURE__*/React.createElement(LogOut, {
+    className: "w-4 h-4"
+  })))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3"
+  }, [{
+    label: 'Jami murojaatlar',
+    val: adminKpis.total,
+    accent: 'text-[#059669]'
+  }, {
+    label: 'Yangi murojaatlar',
+    val: adminKpis.newCount,
+    accent: 'text-emerald-500'
+  }, {
+    label: 'Ish izlayotganlar',
+    val: adminKpis.jobSeekers,
+    accent: 'text-amber-500'
+  }, {
+    label: 'Kasb o‘rganuvchilar',
+    val: adminKpis.skillLearners,
+    accent: 'text-sky-500'
+  }, {
+    label: 'Tadbirkorlikka qiziqish',
+    val: adminKpis.entrepreneurs,
+    accent: 'text-indigo-500'
+  }, {
+    label: 'Ish taklif qilingan',
+    val: adminKpis.jobOffered,
+    accent: 'text-teal-500'
+  }, {
+    label: 'Yakunlanganlar',
+    val: adminKpis.completed,
+    accent: 'text-[#059669]'
+  }].map(kpi => /*#__PURE__*/React.createElement("div", {
+    key: kpi.label,
+    className: `p-4 rounded-2xl border ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `text-2xl font-black ${kpi.accent}`
+  }, kpi.val), /*#__PURE__*/React.createElement("div", {
+    className: "text-[11px] font-bold opacity-75 mt-1 leading-tight"
+  }, kpi.label)))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center gap-2"
+  }, [{
+    id: 'overview',
+    label: '📊 Interaktiv Grafiklar (6 ta)'
+  }, {
+    id: 'kanban',
+    label: '📋 CRM Kanban Doskasi va Qidiruv'
+  }, {
+    id: 'telegram_live',
+    label: '🤖 Telegram Bot & Inline Callback Simulyatori'
+  }].map(t => /*#__PURE__*/React.createElement("button", {
+    key: t.id,
+    type: "button",
+    onClick: () => setAdminTab(t.id),
+    className: `px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all ${adminTab === t.id ? 'bg-[#059669] text-white shadow-sm' : darkMode ? 'bg-[#10231E] text-emerald-200 border border-emerald-900' : 'bg-white text-[#10231E] border border-[#10231E]/10'}`
+  }, t.label))), adminTab === 'overview' && /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 md:grid-cols-2 gap-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `p-5 rounded-3xl border ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "font-extrabold text-sm mb-3"
+  }, "1. Respondentlarning bandlik holati"), /*#__PURE__*/React.createElement("div", {
+    className: "relative h-64"
+  }, /*#__PURE__*/React.createElement(ResponsiveContainer, {
+    width: "100%",
+    height: "100%"
+  }, /*#__PURE__*/React.createElement(PieChart, null, /*#__PURE__*/React.createElement(Pie, {
+    data: chartData.employment,
+    dataKey: "value",
+    nameKey: "name",
+    cx: "50%",
+    cy: "50%",
+    outerRadius: 80,
+    label: e => `${e.name} (${e.value})`
+  }, chartData.employment.map((_, i) => /*#__PURE__*/React.createElement(Cell, {
+    key: i,
+    fill: PIE_COLORS[i % PIE_COLORS.length]
+  }))), /*#__PURE__*/React.createElement(Tooltip, null))))), /*#__PURE__*/React.createElement("div", {
+    className: `p-5 rounded-3xl border ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "font-extrabold text-sm mb-3"
+  }, "2. Yosh toifalari kesimida"), /*#__PURE__*/React.createElement("div", {
+    className: "relative h-64"
+  }, /*#__PURE__*/React.createElement(ResponsiveContainer, {
+    width: "100%",
+    height: "100%"
+  }, /*#__PURE__*/React.createElement(BarChart, {
+    data: chartData.ages
+  }, /*#__PURE__*/React.createElement(CartesianGrid, {
+    strokeDasharray: "3 3",
+    opacity: 0.2
+  }), /*#__PURE__*/React.createElement(XAxis, {
+    dataKey: "name",
+    tick: {
+      fontSize: 12
+    }
+  }), /*#__PURE__*/React.createElement(YAxis, {
+    allowDecimals: false,
+    tick: {
+      fontSize: 12
+    }
+  }), /*#__PURE__*/React.createElement(Tooltip, null), /*#__PURE__*/React.createElement(Bar, {
+    dataKey: "count",
+    fill: "#059669",
+    radius: [8, 8, 0, 0]
+  }))))), /*#__PURE__*/React.createElement("div", {
+    className: `p-5 rounded-3xl border ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "font-extrabold text-sm mb-3"
+  }, "3. Kasbiy qiziqish yo\u2018nalishlari"), /*#__PURE__*/React.createElement("div", {
+    className: "relative h-64"
+  }, /*#__PURE__*/React.createElement(ResponsiveContainer, {
+    width: "100%",
+    height: "100%"
+  }, /*#__PURE__*/React.createElement(BarChart, {
+    data: chartData.sectors,
+    layout: "vertical"
+  }, /*#__PURE__*/React.createElement(CartesianGrid, {
+    strokeDasharray: "3 3",
+    opacity: 0.2
+  }), /*#__PURE__*/React.createElement(XAxis, {
+    type: "number",
+    allowDecimals: false
+  }), /*#__PURE__*/React.createElement(YAxis, {
+    dataKey: "name",
+    type: "category",
+    width: 135,
+    tick: {
+      fontSize: 11
+    }
+  }), /*#__PURE__*/React.createElement(Tooltip, null), /*#__PURE__*/React.createElement(Bar, {
+    dataKey: "count",
+    fill: "#0D9488",
+    radius: [0, 8, 8, 0]
+  }))))), /*#__PURE__*/React.createElement("div", {
+    className: `p-5 rounded-3xl border ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "font-extrabold text-sm mb-3"
+  }, "4. Ishga joylashishdagi asosiy muammolar"), /*#__PURE__*/React.createElement("div", {
+    className: "relative h-64"
+  }, /*#__PURE__*/React.createElement(ResponsiveContainer, {
+    width: "100%",
+    height: "100%"
+  }, /*#__PURE__*/React.createElement(BarChart, {
+    data: chartData.obstacles,
+    layout: "vertical"
+  }, /*#__PURE__*/React.createElement(CartesianGrid, {
+    strokeDasharray: "3 3",
+    opacity: 0.2
+  }), /*#__PURE__*/React.createElement(XAxis, {
+    type: "number",
+    allowDecimals: false
+  }), /*#__PURE__*/React.createElement(YAxis, {
+    dataKey: "name",
+    type: "category",
+    width: 145,
+    tick: {
+      fontSize: 11
+    }
+  }), /*#__PURE__*/React.createElement(Tooltip, null), /*#__PURE__*/React.createElement(Bar, {
+    dataKey: "count",
+    fill: "#F59E0B",
+    radius: [0, 8, 8, 0]
+  }))))), /*#__PURE__*/React.createElement("div", {
+    className: `p-5 rounded-3xl border ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "font-extrabold text-sm mb-3"
+  }, "5. Mahallalar kesimidagi murojaatlar"), /*#__PURE__*/React.createElement("div", {
+    className: "relative h-64"
+  }, /*#__PURE__*/React.createElement(ResponsiveContainer, {
+    width: "100%",
+    height: "100%"
+  }, /*#__PURE__*/React.createElement(BarChart, {
+    data: chartData.mahallas
+  }, /*#__PURE__*/React.createElement(CartesianGrid, {
+    strokeDasharray: "3 3",
+    opacity: 0.2
+  }), /*#__PURE__*/React.createElement(XAxis, {
+    dataKey: "name",
+    tick: {
+      fontSize: 11
+    }
+  }), /*#__PURE__*/React.createElement(YAxis, {
+    allowDecimals: false
+  }), /*#__PURE__*/React.createElement(Tooltip, null), /*#__PURE__*/React.createElement(Bar, {
+    dataKey: "count",
+    fill: "#10231E",
+    radius: [8, 8, 0, 0]
+  }))))), /*#__PURE__*/React.createElement("div", {
+    className: `p-5 rounded-3xl border ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "font-extrabold text-sm mb-3"
+  }, "6. Murojaatlar dinamikasi (kunlik)"), /*#__PURE__*/React.createElement("div", {
+    className: "relative h-64"
+  }, /*#__PURE__*/React.createElement(ResponsiveContainer, {
+    width: "100%",
+    height: "100%"
+  }, /*#__PURE__*/React.createElement(AreaChart, {
+    data: chartData.dynamics
+  }, /*#__PURE__*/React.createElement(CartesianGrid, {
+    strokeDasharray: "3 3",
+    opacity: 0.2
+  }), /*#__PURE__*/React.createElement(XAxis, {
+    dataKey: "date"
+  }), /*#__PURE__*/React.createElement(YAxis, {
+    allowDecimals: false
+  }), /*#__PURE__*/React.createElement(Tooltip, null), /*#__PURE__*/React.createElement(Area, {
+    type: "monotone",
+    dataKey: "count",
+    stroke: "#059669",
+    fill: "#D9F99D",
+    fillOpacity: 0.5
+  })))))), adminTab === 'kanban' && /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `p-4 rounded-2xl border flex flex-wrap items-center gap-3 ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "relative flex-1 min-w-[220px]"
+  }, /*#__PURE__*/React.createElement(Search, {
+    className: "w-4 h-4 absolute left-3.5 top-3.5 text-slate-400"
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: searchQuery,
+    onChange: e => setSearchQuery(e.target.value),
+    placeholder: "Ariza ID, F.I.Sh., kasb yoki mahalla bo\u2018yicha qidirish...",
+    className: `w-full pl-10 pr-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold outline-none ${darkMode ? 'bg-[#0B1714] border-emerald-900' : 'bg-[#F7F8F5] border-[#10231E]/15'}`
+  })), /*#__PURE__*/React.createElement("select", {
+    value: statusFilter,
+    onChange: e => setStatusFilter(e.target.value),
+    className: `px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold ${darkMode ? 'bg-[#0B1714] border-emerald-900' : 'bg-[#F7F8F5] border-[#10231E]/15'}`
+  }, /*#__PURE__*/React.createElement("option", {
+    value: "all"
+  }, "Barcha holatlar"), KANBAN_COLUMNS.map(c => /*#__PURE__*/React.createElement("option", {
+    key: c.id,
+    value: c.id
+  }, c.title))), /*#__PURE__*/React.createElement("select", {
+    value: mahallaFilter,
+    onChange: e => setMahallaFilter(e.target.value),
+    className: `px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold ${darkMode ? 'bg-[#0B1714] border-emerald-900' : 'bg-[#F7F8F5] border-[#10231E]/15'}`
+  }, /*#__PURE__*/React.createElement("option", {
+    value: "all"
+  }, "Barcha mahallalar"), Array.from(new Set(submissions.map(s => s.mahalla))).map(m => /*#__PURE__*/React.createElement("option", {
+    key: m,
+    value: m
+  }, m)))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 md:grid-cols-5 gap-3"
+  }, KANBAN_COLUMNS.map(col => {
+    const colItems = filteredSubmissions.filter(s => s.status === col.id);
+    return /*#__PURE__*/React.createElement("div", {
+      key: col.id,
+      className: `p-3.5 rounded-3xl border flex flex-col gap-3 min-h-[360px] ${darkMode ? 'bg-[#10231E]/80 border-emerald-900/50' : 'bg-white border-[#10231E]/10'}`
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center justify-between px-1"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "font-extrabold text-xs uppercase tracking-wider"
+    }, col.title), /*#__PURE__*/React.createElement("span", {
+      className: `px-2 py-0.5 rounded-full text-xs font-black border ${col.badge}`
+    }, colItems.length)), /*#__PURE__*/React.createElement("div", {
+      className: "space-y-2.5 flex-1"
+    }, colItems.map(item => /*#__PURE__*/React.createElement("div", {
+      key: item.id,
+      className: `p-3.5 rounded-2xl border text-xs space-y-2 transition-all ${darkMode ? 'bg-[#0B1714] border-emerald-900/60' : 'bg-[#F7F8F5] border-[#10231E]/10'}`
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center justify-between"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "font-black text-[#059669]"
+    }, item.id), /*#__PURE__*/React.createElement("span", {
+      className: "text-[10px] opacity-65"
+    }, item.mahalla)), /*#__PURE__*/React.createElement("div", {
+      className: "font-extrabold text-sm"
+    }, item.fullName), /*#__PURE__*/React.createElement("div", {
+      className: "opacity-75"
+    }, item.currentProfession, " \u2022 ", item.desiredWorkType), /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-wrap gap-1"
+    }, item.interestSectors.slice(0, 2).map(sec => /*#__PURE__*/React.createElement("span", {
+      key: sec,
+      className: "px-2 py-0.5 rounded-md bg-[#059669]/15 text-[#059669] text-[10px] font-bold"
+    }, sec))), item.adminNote && /*#__PURE__*/React.createElement("div", {
+      className: "p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px]"
+    }, "\uD83D\uDCDD ", item.adminNote), /*#__PURE__*/React.createElement("div", {
+      className: "pt-2 border-t border-slate-500/15 flex items-center justify-between gap-1"
+    }, /*#__PURE__*/React.createElement("select", {
+      value: item.status,
+      onChange: e => handleUpdateSubmissionStatus(item.id, e.target.value),
+      className: `px-2 py-1 rounded-lg border text-[11px] font-bold ${darkMode ? 'bg-[#10231E] border-emerald-800' : 'bg-white border-slate-300'}`
+    }, KANBAN_COLUMNS.map(c => /*#__PURE__*/React.createElement("option", {
+      key: c.id,
+      value: c.id
+    }, "\u2192 ", c.title))), /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      onClick: () => {
+        setSelectedTelegramSubId(item.id);
+        setAdminTab('telegram_live');
+      },
+      className: "px-2 py-1 rounded-lg bg-[#10231E] text-[#D9F99D] text-[10px] font-bold"
+    }, "Botda"))))));
+  }))), adminTab === 'telegram_live' && selectedTelegramSubmission && /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-12 gap-5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `lg:col-span-5 p-5 rounded-3xl border space-y-4 ${darkMode ? 'bg-[#10231E] border-emerald-900/60' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "font-black text-base"
+  }, "Telegram Webhook (`callback_query`) Xavfsizlik Tekshiruvi"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs opacity-75 leading-relaxed"
+  }, "Administrator Telegram botdagi inline tugmani bosganda server ", /*#__PURE__*/React.createElement("code", null, "ADMIN_TELEGRAM_IDS"), " ro\u2018yxati orqali foydalanuvchi ID raqamini tekshiradi. Begona foydalanuvchilar ariza holatini o\u2018zgartira olmaydi."), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase mb-1"
+  }, "Ko\u2018rilayotgan ariza:"), /*#__PURE__*/React.createElement("select", {
+    value: selectedTelegramSubId,
+    onChange: e => setSelectedTelegramSubId(e.target.value),
+    className: `w-full px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold ${darkMode ? 'bg-[#0B1714] border-emerald-900' : 'bg-[#F7F8F5] border-[#10231E]/15'}`
+  }, submissions.map(s => /*#__PURE__*/React.createElement("option", {
+    key: s.id,
+    value: s.id
+  }, s.id, " \u2014 ", s.fullName, " (", s.mahalla, ")")))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase mb-1"
+  }, "Kim tugmani bosayotganini simulyatsiya qiling:"), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 gap-2"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => {
+      setSimulatedTgSender('authorized_admin');
+      setTgActionFeedback('');
+    },
+    className: `p-3 rounded-xl border text-left text-xs font-bold ${simulatedTgSender === 'authorized_admin' ? 'border-[#059669] bg-[#059669]/15' : 'border-slate-400/30'}`
+  }, "\u2705 Tasdiqlangan Admin (Telegram ID: 987654321 \u2014 Ruxsat bor)"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => {
+      setSimulatedTgSender('stranger');
+      setTgActionFeedback('');
+    },
+    className: `p-3 rounded-xl border text-left text-xs font-bold ${simulatedTgSender === 'stranger' ? 'border-red-500 bg-red-500/15 text-red-500' : 'border-slate-400/30'}`
+  }, "\u26D4 Begona Foydalanuvchi (Telegram ID: 77410023 \u2014 Ruxsat yo\u2018q)"))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase mb-1"
+  }, "\uD83D\uDCDD Ariza uchun admin izohi:"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: tgNoteDraft,
+    onChange: e => setTgNoteDraft(e.target.value),
+    placeholder: "Masalan: Chorshanba kuni suhbatga taklif qilindi...",
+    className: `w-full px-3.5 py-2.5 rounded-xl border text-xs font-semibold ${darkMode ? 'bg-[#0B1714] border-emerald-900' : 'bg-[#F7F8F5] border-[#10231E]/15'}`
+  })), tgActionFeedback && /*#__PURE__*/React.createElement("div", {
+    className: "p-3.5 rounded-2xl bg-[#0B1714] text-[#D9F99D] border border-[#059669] text-xs font-mono"
+  }, tgActionFeedback)), /*#__PURE__*/React.createElement("div", {
+    className: "lg:col-span-7 p-5 sm:p-6 rounded-3xl bg-[#0E1621] text-white border border-slate-800 shadow-xl space-y-3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between pb-3 border-b border-slate-800 text-xs text-slate-400"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "font-bold text-emerald-400"
+  }, "@imkon_bandlik_bot \u2022 Administrator Yopiq Chati"), /*#__PURE__*/React.createElement("span", null, "Webhook: POST /api/telegram/webhook")), /*#__PURE__*/React.createElement("div", {
+    className: "p-4 rounded-2xl bg-[#182533] border border-slate-700/70"
+  }, /*#__PURE__*/React.createElement("pre", {
+    className: "text-xs sm:text-sm font-mono text-slate-100 whitespace-pre-wrap leading-relaxed"
+  }, formatTelegramMessageText(selectedTelegramSubmission))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 gap-2 pt-1"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => handleTelegramInlineAction(selectedTelegramSubmission.id, 'contacted'),
+    className: "py-2.5 px-3 rounded-xl bg-[#2B5278] hover:bg-[#356390] text-white font-bold text-xs text-center transition-all"
+  }, "\uD83D\uDCDE Bog\u2018lanildi"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => handleTelegramInlineAction(selectedTelegramSubmission.id, 'reviewing'),
+    className: "py-2.5 px-3 rounded-xl bg-[#2B5278] hover:bg-[#356390] text-white font-bold text-xs text-center transition-all"
+  }, "\uD83D\uDCCB Ko\u2018rib chiqilmoqda"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => handleTelegramInlineAction(selectedTelegramSubmission.id, 'job_offered'),
+    className: "py-2.5 px-3 rounded-xl bg-[#2B5278] hover:bg-[#356390] text-white font-bold text-xs text-center transition-all"
+  }, "\uD83D\uDCBC Ish taklif qilindi"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => handleTelegramInlineAction(selectedTelegramSubmission.id, 'completed'),
+    className: "py-2.5 px-3 rounded-xl bg-[#2B5278] hover:bg-[#356390] text-white font-bold text-xs text-center transition-all"
+  }, "\u2705 Yakunlandi"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => handleTelegramInlineAction(selectedTelegramSubmission.id, 'add_note'),
+    className: "col-span-2 py-2.5 px-3 rounded-xl bg-[#2B5278] hover:bg-[#356390] text-white font-bold text-xs text-center transition-all"
+  }, "\uD83D\uDCDD Izoh qo\u2018shish")))))), /*#__PURE__*/React.createElement("nav", {
+    className: `sm:hidden fixed bottom-0 left-0 right-0 z-40 border-t px-3 py-2 flex items-center justify-around ${darkMode ? 'bg-[#10231E] border-emerald-900' : 'bg-white border-[#10231E]/10'}`
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => {
+      setActiveWorkspace('citizen');
+      setCitizenView('quiz');
+    },
+    className: `flex flex-col items-center gap-0.5 text-[11px] font-bold ${activeWorkspace === 'citizen' && citizenView === 'quiz' ? 'text-[#059669]' : 'opacity-60'}`
+  }, /*#__PURE__*/React.createElement(Compass, {
+    className: "w-5 h-5"
+  }), /*#__PURE__*/React.createElement("span", null, "Viktorina")), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => {
+      setActiveWorkspace('citizen');
+      setCitizenView('results');
+    },
+    className: `flex flex-col items-center gap-0.5 text-[11px] font-bold ${activeWorkspace === 'citizen' && citizenView === 'results' ? 'text-[#059669]' : 'opacity-60'}`
+  }, /*#__PURE__*/React.createElement(Sparkles, {
+    className: "w-5 h-5"
+  }), /*#__PURE__*/React.createElement("span", null, "Xaritam")), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setActiveWorkspace('admin'),
+    className: `flex flex-col items-center gap-0.5 text-[11px] font-bold ${activeWorkspace === 'admin' ? 'text-[#059669]' : 'opacity-60'}`
+  }, /*#__PURE__*/React.createElement(LayoutDashboard, {
+    className: "w-5 h-5"
+  }), /*#__PURE__*/React.createElement("span", null, "Admin CRM")), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setActiveModal('qr'),
+    className: "flex flex-col items-center gap-0.5 text-[11px] font-bold opacity-60"
+  }, /*#__PURE__*/React.createElement(QrCode, {
+    className: "w-5 h-5"
+  }), /*#__PURE__*/React.createElement("span", null, "QR Kod"))), /*#__PURE__*/React.createElement("footer", {
+    className: `border-t py-4 px-4 sm:px-6 text-xs ${darkMode ? 'bg-[#10231E] border-emerald-900/50 text-emerald-200/70' : 'bg-white border-[#10231E]/10 text-[#10231E]/70'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2 font-bold"
+  }, /*#__PURE__*/React.createElement(ShieldCheck, {
+    className: "w-4 h-4 text-[#059669]"
+  }), /*#__PURE__*/React.createElement("span", null, "IMKON \u2014 Interactive Career Discovery & Employment Platform \u2022 LocalStorage ishlatilmaydi")), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 font-bold"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setActiveModal('architecture'),
+    className: "text-[#059669] hover:underline"
+  }, "PostgreSQL & Telegram Webhook Yo\u2018riqnomasi"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setActiveModal('qr'),
+    className: "text-[#059669] hover:underline"
+  }, "QR Kod")))), activeModal === 'qr' && /*#__PURE__*/React.createElement("div", {
+    className: "fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `max-w-sm w-full rounded-3xl p-6 border shadow-2xl text-center space-y-4 ${darkMode ? 'bg-[#10231E] border-emerald-800 text-white' : 'bg-white border-[#10231E]/10 text-[#10231E]'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "font-black text-base"
+  }, "QR Kod orqali tezkor kirish"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setActiveModal(null),
+    className: "p-1.5 rounded-xl bg-slate-500/10"
+  }, /*#__PURE__*/React.createElement(X, {
+    className: "w-5 h-5"
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "w-48 h-48 mx-auto p-4 rounded-3xl bg-white border-2 border-[#10231E] flex items-center justify-center"
+  }, /*#__PURE__*/React.createElement("svg", {
+    viewBox: "0 0 100 100",
+    className: "w-full h-full",
+    fill: "#10231E"
+  }, /*#__PURE__*/React.createElement("rect", {
+    x: "5",
+    y: "5",
+    width: "28",
+    height: "28",
+    rx: "4",
+    fill: "none",
+    stroke: "#10231E",
+    strokeWidth: "6"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "13",
+    y: "13",
+    width: "12",
+    height: "12",
+    rx: "2"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "67",
+    y: "5",
+    width: "28",
+    height: "28",
+    rx: "4",
+    fill: "none",
+    stroke: "#10231E",
+    strokeWidth: "6"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "75",
+    y: "13",
+    width: "12",
+    height: "12",
+    rx: "2"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "5",
+    y: "67",
+    width: "28",
+    height: "28",
+    rx: "4",
+    fill: "none",
+    stroke: "#10231E",
+    strokeWidth: "6"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "13",
+    y: "75",
+    width: "12",
+    height: "12",
+    rx: "2"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "42",
+    y: "12",
+    width: "8",
+    height: "8"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "52",
+    y: "22",
+    width: "8",
+    height: "8"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "42",
+    y: "42",
+    width: "16",
+    height: "16",
+    rx: "3",
+    fill: "#059669"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "12",
+    y: "44",
+    width: "10",
+    height: "8"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "26",
+    y: "44",
+    width: "8",
+    height: "12"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "66",
+    y: "44",
+    width: "10",
+    height: "10"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "82",
+    y: "44",
+    width: "12",
+    height: "8"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "44",
+    y: "66",
+    width: "10",
+    height: "10"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "62",
+    y: "66",
+    width: "14",
+    height: "8"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "80",
+    y: "70",
+    width: "12",
+    height: "12"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "56",
+    y: "82",
+    width: "18",
+    height: "10"
+  }))), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs opacity-75"
+  }, "Ushbu QR kodni mahalla idorasi e\u2019lonlar taxtasiga joylashtiring. Fuqarolar smartfon kamerasi orqali to\u2018g\u2018ridan-to\u2018g\u2018ri ", /*#__PURE__*/React.createElement("strong", null, "IMKON"), " platformasini ochadilar."), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: handleShareLink,
+    className: "w-full py-3 rounded-2xl bg-[#059669] text-white font-extrabold text-xs"
+  }, "Platforma havolasini nusxalash"))), activeModal === 'architecture' && /*#__PURE__*/React.createElement("div", {
+    className: "fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-3xl p-6 sm:p-8 border shadow-2xl space-y-4 ${darkMode ? 'bg-[#10231E] border-emerald-800 text-white' : 'bg-white border-[#10231E]/10 text-[#10231E]'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between pb-3 border-b border-slate-500/20"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement(Server, {
+    className: "w-5 h-5 text-[#059669]"
+  }), /*#__PURE__*/React.createElement("h2", {
+    className: "font-black text-lg"
+  }, "IMKON \u2014 Texnik Arxitektura va Integratsiya Rejimi")), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setActiveModal(null),
+    className: "p-1.5 rounded-xl bg-slate-500/10"
+  }, /*#__PURE__*/React.createElement(X, {
+    className: "w-5 h-5"
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "p-4 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-xs leading-relaxed"
+  }, /*#__PURE__*/React.createElement("strong", null, "Shaffoflik eslatmasi:"), " Joriy interaktiv ko\u2018rish oynasi (Canvas) brauzer ichida ishlaydi va to\u2018g\u2018ridan-to\u2018g\u2018ri PostgreSQL yoki Telegram Webhook serverini ishga tushirmaydi. Barcha haqiqiy backend fayllari (", /*#__PURE__*/React.createElement("code", null, "server.js"), ", ", /*#__PURE__*/React.createElement("code", null, "db/schema.sql"), ", ", /*#__PURE__*/React.createElement("code", null, "services/telegram.js"), ", ", /*#__PURE__*/React.createElement("code", null, ".env.example"), ", ", /*#__PURE__*/React.createElement("code", null, "README.md"), ") ilova bilan birga taqdim etilgan ", /*#__PURE__*/React.createElement("strong", null, "imkon_fullstack.zip"), " arxiviga joylangan."), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-3 gap-3"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setIntegrationMode('demo'),
+    className: `p-4 rounded-2xl border-2 text-left ${integrationMode === 'demo' ? 'border-[#059669] bg-[#059669]/15' : 'border-slate-400/25'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "font-black text-sm"
+  }, "1. Demo Rejim"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs opacity-75 mt-1"
+  }, "Serversiz va tokensiz barcha funksiyalarni namuna ma\u2019lumotlarda sinash.")), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setIntegrationMode('telegram_direct'),
+    className: `p-4 rounded-2xl border-2 text-left ${integrationMode === 'telegram_direct' ? 'border-[#059669] bg-[#059669]/15' : 'border-slate-400/25'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "font-black text-sm text-[#059669]"
+  }, "2. Telegram API Ulash (Live)"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs opacity-75 mt-1"
+  }, "Bot Token va Chat ID kiritib, arizalarni hoziroq haqiqiy Telegram botingizga yuborish.")), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setIntegrationMode('production'),
+    className: `p-4 rounded-2xl border-2 text-left ${integrationMode === 'production' ? 'border-[#059669] bg-[#059669]/15' : 'border-slate-400/25'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "font-black text-sm"
+  }, "3. Backend Server API"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs opacity-75 mt-1"
+  }, "Node.js + PostgreSQL serveringiz (", /*#__PURE__*/React.createElement("code", null, "POST /api/submissions"), ") orqali yuborish."))), /*#__PURE__*/React.createElement("div", {
+    className: `p-5 rounded-2xl border-2 space-y-4 ${darkMode ? 'bg-[#0B1714] border-[#059669]/60' : 'bg-[#F7F8F5] border-[#059669]/40'}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "font-black text-sm flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement(Send, {
+    className: "w-4 h-4 text-[#059669]"
+  }), /*#__PURE__*/React.createElement("span", null, "Telegram Bot API Sozlamalari (Faqat xotirada saqlanadi, LocalStorage yo\u2018q)")), tgBotTokenInput && tgChatIdInput && /*#__PURE__*/React.createElement("span", {
+    className: "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#D9F99D] text-[#10231E]"
+  }, "Ma\u2019lumotlar kiritilgan")), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-3"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase mb-1"
+  }, "TELEGRAM_BOT_TOKEN (@BotFather):"), /*#__PURE__*/React.createElement("input", {
+    type: "password",
+    value: tgBotTokenInput,
+    onChange: e => {
+      setTgBotTokenInput(e.target.value);
+      if (e.target.value.trim()) setIntegrationMode('telegram_direct');
+    },
+    placeholder: "1234567890:AAH_xYz...",
+    className: `w-full px-3.5 py-2.5 rounded-xl border text-xs font-mono outline-none ${darkMode ? 'bg-[#10231E] border-emerald-800 text-white' : 'bg-white border-slate-300 text-[#10231E]'}`
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase mb-1"
+  }, "TELEGRAM_CHAT_ID (Admin yoki Guruh ID):"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: tgChatIdInput,
+    onChange: e => {
+      setTgChatIdInput(e.target.value);
+      if (e.target.value.trim()) setIntegrationMode('telegram_direct');
+    },
+    placeholder: "Masalan: 987654321 yoki -100123456789",
+    className: `w-full px-3.5 py-2.5 rounded-xl border text-xs font-mono outline-none ${darkMode ? 'bg-[#10231E] border-emerald-800 text-white' : 'bg-white border-slate-300 text-[#10231E]'}`
+  }))), integrationMode === 'production' && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
+    className: "block text-xs font-bold uppercase mb-1"
+  }, "Backend Server Endpoint URL:"), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: backendApiUrlInput,
+    onChange: e => setBackendApiUrlInput(e.target.value),
+    placeholder: "https://sizning-serveringiz.uz/api/submissions",
+    className: `w-full px-3.5 py-2.5 rounded-xl border text-xs font-mono outline-none ${darkMode ? 'bg-[#10231E] border-emerald-800 text-white' : 'bg-white border-slate-300 text-[#10231E]'}`
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center justify-between gap-3 pt-1"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    disabled: isTestingTg,
+    onClick: async () => {
+      const token = tgBotTokenInput.trim();
+      const chatId = tgChatIdInput.trim();
+      if (!token || !chatId) {
+        setTgTestStatus({
+          ok: false,
+          msg: 'Iltimos, avval TELEGRAM_BOT_TOKEN va TELEGRAM_CHAT_ID maydonlarini to‘ldiring.'
+        });
+        return;
+      }
+      setIsTestingTg(true);
+      setTgTestStatus({
+        msg: 'Telegram API bilan bog‘lanilmoqda...'
+      });
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: '🟢 IMKON Platformasi — Telegram Bot API integratsiyasi muvaffaqiyatli ulandi! Endi barcha yangi arizalar ushbu chatga yuboriladi.'
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data?.ok) {
+          setIntegrationMode('telegram_direct');
+          setTgTestStatus({
+            ok: true,
+            msg: `✅ Muvaffaqiyatli! Sinov xabari Telegram chatga yuborildi (Message ID: ${data.result?.message_id}).`
+          });
+        } else {
+          setTgTestStatus({
+            ok: false,
+            msg: `❌ Telegram API xatosi: ${data?.description || 'Token yoki Chat ID noto‘g‘ri.'}`
+          });
+        }
+      } catch {
+        setTgTestStatus({
+          ok: false,
+          msg: '❌ Tarmoq xatoligi: Telegram API serveriga ulanib bo‘lmadi.'
+        });
+      } finally {
+        setIsTestingTg(false);
+      }
+    },
+    className: "px-4 py-2.5 rounded-xl bg-[#10231E] text-[#D9F99D] font-extrabold text-xs flex items-center gap-2 hover:opacity-95"
+  }, isTestingTg ? /*#__PURE__*/React.createElement(RefreshCw, {
+    className: "w-3.5 h-3.5 animate-spin"
+  }) : /*#__PURE__*/React.createElement(Send, {
+    className: "w-3.5 h-3.5"
+  }), /*#__PURE__*/React.createElement("span", null, "Ulanishni tekshirish va sinov xabarini yuborish")), /*#__PURE__*/React.createElement("span", {
+    className: "text-[11px] opacity-70"
+  }, "Faol rejim: ", /*#__PURE__*/React.createElement("strong", null, integrationMode === 'telegram_direct' ? 'Telegram API (Live)' : integrationMode === 'production' ? 'Backend Server' : 'Demo Rejim'))), tgTestStatus.msg && /*#__PURE__*/React.createElement("div", {
+    className: `p-3 rounded-xl text-xs font-bold ${tgTestStatus.ok ? 'bg-[#059669]/20 text-[#059669] border border-[#059669]/40' : 'bg-red-500/15 text-red-500 border border-red-500/30'}`
+  }, tgTestStatus.msg)), /*#__PURE__*/React.createElement("div", {
+    className: "text-xs space-y-1.5 font-mono p-4 rounded-2xl bg-black/30 text-emerald-200"
+  }, /*#__PURE__*/React.createElement("div", null, "\u2022 POST /api/submissions (Rate Limit + Idempotency + Telegram Inline Keyboard)"), /*#__PURE__*/React.createElement("div", null, "\u2022 POST /api/telegram/webhook (callback_query + ADMIN_TELEGRAM_IDS tekshiruvi)"), /*#__PURE__*/React.createElement("div", null, "\u2022 GET /api/admin/submissions (JWT Auth + RBAC + Filter/Search)"), /*#__PURE__*/React.createElement("div", null, "\u2022 PATCH /api/admin/submissions/:id (Kanban Status & Admin Note update)"), /*#__PURE__*/React.createElement("div", null, "\u2022 GET /api/admin/statistics (Respondentlar analitikasi)")), /*#__PURE__*/React.createElement("div", {
+    className: "flex justify-end"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setActiveModal(null),
+    className: "px-6 py-2.5 rounded-xl bg-[#059669] text-white font-bold text-xs"
+  }, "Yopish")))));
+}
+
+// Mount Application
+(function mountImkon() {
+  var rootEl = document.getElementById('root');
+  if (rootEl && typeof ReactDOM !== 'undefined') {
+    var root = ReactDOM.createRoot(rootEl);
+    root.render(React.createElement(App));
+  }
+})();
+  </script>
+</body>
+</html>
